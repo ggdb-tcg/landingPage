@@ -14,8 +14,9 @@
  * Le carte partono coperte nel mazzo. Si pesca la prima: arriva al centro e si gira.
  * Si risponde e la si gioca: si tappa (ruota di 90°) e va nella zona "In gioco", da cui si riprende con un tocco.
  * L'ultima carta è l'invio. Si arriva da un link con ?t=<token del lead>: un token casuale, generato una volta per lead
- * e segnato accanto al suo ID nell'elenco dei lead (l'ID resta interno, perché in sequenza si indovina).
- * Senza token il nome è obbligatorio. Con &link=1 compare anche la carta "Dove ti troviamo".
+ * e segnato accanto al suo ID nella colonna "Token form" del CRM (l'ID resta interno, perché in sequenza si indovina).
+ * Con il token le risposte entrano da sole nel CRM, come messaggio del lead; ne parte anche una copia per mail.
+ * Senza token il nome è obbligatorio e arriva solo la mail. Con &link=1 compare anche la carta "Dove ti troviamo".
  * Posizioni e animazioni sono calcolate dallo script sugli spazi del tavolo (.slot-*): le carte sono assolute sopra.
  */
 .page-head .nav-in{max-width:var(--max)}
@@ -335,7 +336,7 @@
 <p class="pc-type"><span>Obiettivo</span><svg class="pc-set" aria-hidden="true" viewBox="296 3 30 65"><path d="M300 7 L322 35 V64 L300 36 Z"></path></svg></p>
 <div class="pc-text">
 <label class="pc-rule" for="f-mossa">Se domani potessi smettere di fare a mano una cosa, quale sarebbe?</label>
-<textarea id="f-mossa" rows="4"></textarea>
+<textarea id="f-mossa" rows="4" maxlength="800"></textarea>
 <p class="pc-flavor">Anche due righe vanno bene.</p>
 </div>
 <p class="pc-foot"><span aria-hidden="true">GGDB</span><span class="pc-n"></span></p>
@@ -349,11 +350,11 @@
 <div class="pc-art" aria-hidden="true"><svg viewBox="0 0 300 100" preserveAspectRatio="xMidYMid slice"><use href="#scena"/><g data-statico="fine" data-h="62"></g></svg></div>
 <p class="pc-type"><span>Invio</span><svg class="pc-set" aria-hidden="true" viewBox="296 3 30 65"><path d="M300 7 L322 35 V64 L300 36 Z"></path></svg></p>
 <div class="pc-text" id="invio">
-<div class="field"><label class="pc-rule" for="f-nome">Il tuo nome, o come ti piace farti chiamare</label><input id="f-nome" type="text" autocomplete="name" placeholder="Facoltativo"></div>
+<div class="field"><label class="pc-rule" for="f-nome">Il tuo nome, o come ti piace farti chiamare</label><input id="f-nome" type="text" autocomplete="name" maxlength="60" placeholder="Facoltativo"></div>
 <p class="err" id="err-nome" hidden>Scrivi il tuo nome per inviare.</p>
 <div class="consent">
 <input id="f-privacy" type="checkbox">
-<label for="f-privacy">Ho letto l'<a href="privacy.html" target="_blank">informativa privacy</a> e acconsento all'uso delle risposte per preparare la call.</label>
+<label for="f-privacy">Ho letto l'<a href="privacy.html" target="_blank">informativa privacy</a>.</label>
 </div>
 <p class="err" id="err-privacy" hidden>Spunta la casella per inviare.</p>
 <p class="err" id="err-vuoto" hidden>Gioca almeno una carta prima di inviare.</p>
@@ -631,7 +632,7 @@
     } else {
       nAltro++;
       r.className = 'canale altro'; r.dataset.ph = 'Nome o link';
-      var i = document.createElement('input'); i.type = 'text'; i.className = 'c-libero'; i.autocomplete = 'off'; i.enterKeyHint = 'next';
+      var i = document.createElement('input'); i.type = 'text'; i.className = 'c-libero'; i.maxLength = 40; i.autocomplete = 'off'; i.enterKeyHint = 'next';
       i.placeholder = 'Altro canale'; i.setAttribute('aria-label', 'Altro canale ' + nAltro + ': quale');
       r.appendChild(i);
       r.appendChild(bottoneRiga('si', 'Conferma questo canale', SPUNTA));
@@ -643,7 +644,7 @@
   function apri(r, n, v) {
     var id = 'c-' + Math.random().toString(36).slice(2, 8);
     r.dataset.n = n; r.className = 'canale ok';
-    r.innerHTML = '<span class="c-nome" aria-hidden="true">' + SPUNTA + '<span></span></span><input class="c-val" id="' + id + '" type="text" autocomplete="off" enterkeyhint="done">';
+    r.innerHTML = '<span class="c-nome" aria-hidden="true">' + SPUNTA + '<span></span></span><input class="c-val" id="' + id + '" type="text" maxlength="80" autocomplete="off" enterkeyhint="done">';
     r.querySelector('.c-nome span').textContent = sigla(n);
     var i = r.querySelector('input'); i.placeholder = r.dataset.ph; i.value = v || '';
     i.setAttribute('aria-label', 'Account ' + n);
@@ -958,11 +959,30 @@
 
   function mostra(id, si) { document.getElementById(id).hidden = !si; }
 
-  // Oggi le risposte arrivano per mail con web3forms, come il modulo della landing: il token sta nell'oggetto
-  // e in Provenienza, e dall'elenco dei lead si risale all'ID.
-  // Quando il CRM avrà POST /api/lead basta cambiare questa funzione: dati ({t, nome, risposte}) è già l'oggetto
-  // da mandare. L'endpoint cerca il lead solo per token e aggiunge le risposte senza toccare il resto del lead.
+  // Con il token le risposte vanno al CRM (POST /api/lead): il server cerca il lead solo per token e aggiunge
+  // un messaggio "loro → noi" senza toccare il resto del lead; un token sconosciuto dà 404.
+  // In parallelo parte una copia per mail con web3forms (token nell'oggetto e in Provenienza).
+  // Con il token conta il CRM: se non risponde compare il ripiego WhatsApp. Senza token conta la mail.
+  // invia() risponde {ok, mail}: mail dice se la copia per mail è partita (cambia il testo del ripiego).
+  var CRM = 'https://ggdb-server.tail7fee8d.ts.net:10000/api/lead';
+  function conTempo(url, opzioni) {
+    var ctrl = window.AbortController ? new AbortController() : null;
+    var stop = setTimeout(function () { if (ctrl) ctrl.abort(); }, 12000);
+    opzioni.signal = ctrl ? ctrl.signal : undefined;
+    return fetch(url, opzioni)
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return r.ok && j.success !== false && j.ok !== false; }); })
+      .catch(function () { return false; })
+      .then(function (ok) { clearTimeout(stop); return ok; });
+  }
+  function inviaCrm(dati) {
+    if (!dati.t) return Promise.resolve(false);
+    return conTempo(CRM, {method: 'POST', headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({t: dati.t, nome: dati.nome, risposte: dati.risposte})});
+  }
   function invia(dati) {
+    return Promise.all([inviaCrm(dati), inviaMail(dati)]).then(function (e) { return {ok: dati.t ? e[0] : e[1], mail: e[1]}; });
+  }
+  function inviaMail(dati) {
     var fd = new FormData();
     fd.append('access_key', 'c37c6102-7838-48f9-a68e-770cd5c8535b');
     fd.append('subject', 'Risposte prima della call – ' + (dati.t || dati.nome));
@@ -970,12 +990,7 @@
     fd.append('Provenienza', dati.t);
     fd.append('Nome', dati.nome);
     Object.keys(dati.risposte).forEach(function (k) { fd.append(k, dati.risposte[k]); });
-    var ctrl = window.AbortController ? new AbortController() : null;
-    var stop = setTimeout(function () { if (ctrl) ctrl.abort(); }, 12000);
-    return fetch('https://api.web3forms.com/submit', {method: 'POST', body: fd, headers: {Accept: 'application/json'}, signal: ctrl ? ctrl.signal : undefined})
-      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return r.ok && j.success !== false; }); })
-      .catch(function () { return false; })
-      .then(function (ok) { clearTimeout(stop); return ok; });
+    return conTempo('https://api.web3forms.com/submit', {method: 'POST', body: fd, headers: {Accept: 'application/json'}});
   }
 
   var tentato = false, inviando = false;
@@ -998,28 +1013,30 @@
     if (inviando || form.querySelector('[name="botcheck"]').checked) return;
     inviando = true; bottone.disabled = true; bottone.textContent = 'Invio in corso…';
     var dati = raccogli();
-    invia(dati).then(function (ok) {
+    invia(dati).then(function (esito) {
       inviando = false; bottone.disabled = false;
-      if (ok) {
+      if (esito.ok) {
         spedito = true;
         mostra('invio', false); mostra('grazie', true);
         stato.textContent = 'Risposte inviate.';
         disponi();
         fine.querySelector('.pcard-name').focus({preventScroll: true});
-      } else { aggiornaBottone(); alternativa(dati); }
+      } else { aggiornaBottone(); alternativa(dati, esito.mail); }
     });
   });
 
   // Se il servizio non risponde, le risposte partono su WhatsApp con un tocco.
-  function alternativa(dati) {
+  function alternativa(dati, mailPartita) {
     var vecchio = document.getElementById('form-fallito');
     if (vecchio) vecchio.remove();
-    var righe = ['Ciao! Il modulo non è partito, ecco le mie risposte' + (dati.t ? ' (' + dati.t + ')' : '') + ':', 'Nome: ' + (dati.nome || '-')];
+    var righe = [(mailPartita ? 'Ciao! Vi mando anche qui le mie risposte' : 'Ciao! Il modulo non è partito, ecco le mie risposte') + (dati.t ? ' (' + dati.t + ')' : '') + ':', 'Nome: ' + (dati.nome || '-')];
     Object.keys(dati.risposte).forEach(function (k) { righe.push(k + ': ' + (dati.risposte[k] || '-')); });
     var box = document.createElement('div');
     box.id = 'form-fallito'; box.setAttribute('role', 'alert');
     var p = document.createElement('p');
-    p.textContent = 'Non siamo riusciti a inviare le risposte. Mandacele su WhatsApp, il messaggio è già pronto.';
+    p.textContent = mailPartita
+      ? 'Le risposte potrebbero non esserci arrivate. Se vuoi essere sicuro che ci arrivino, mandacele anche su WhatsApp: il messaggio è già pronto.'
+      : 'Non siamo riusciti a inviare le risposte. Mandacele su WhatsApp, il messaggio è già pronto.';
     var a = document.createElement('a');
     a.href = 'https://wa.me/393336397137?text=' + encodeURIComponent(righe.join('\n'));
     a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'Invia su WhatsApp';
