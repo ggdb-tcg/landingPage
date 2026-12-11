@@ -93,12 +93,12 @@
 .carta-fitta .opt-row{gap:.3125rem}
 .carta-fitta .pc-art{aspect-ratio:5/1}
 .carta-fitta .pc-text{gap:.5rem}
-/* Le illustrazioni sono gemme che girano (script "Gemme") su un fondo scuro e semplice; l'alone prende i colori scelti. */
+/* Le illustrazioni sono gemme che girano (script "Gemme") su un fondo scuro e semplice: ogni carta ha il suo solido e il suo colore (--c). */
 .carta .pc-art{background:radial-gradient(120% 150% at 50% 115%,#25272c 0%,#131416 55%,#0c0d0e 100%)}
 .carta svg.arte{overflow:visible}
 .scintilla{transform-box:fill-box;transform-origin:center;animation:scintilla .8s cubic-bezier(.2,.8,.3,1) both}
 @keyframes scintilla{0%{transform:translate(0,0) scale(.2);opacity:1}70%{opacity:1}100%{transform:translate(var(--dx),var(--dy)) scale(1.1);opacity:0}}
-/* Il simbolo di ogni opzione: una piccola gemma del suo colore. Compare nell'opzione scelta, nelle abilità e in alto. */
+/* Il simbolo della carta: una piccola gemma del suo colore. Compare nell'opzione scelta, nelle abilità e in alto. */
 .pip{flex:none;display:inline-block;width:.6875rem;height:.6875rem;border-radius:2px;transform:rotate(45deg);background:linear-gradient(135deg,color-mix(in srgb,var(--c) 45%,#fff) 0%,var(--c) 48%,color-mix(in srgb,var(--c) 60%,#000) 100%);box-shadow:0 0 0 1.5px #141516}
 .carta .opt-btn span{gap:.4375rem}
 .carta .opt-btn input:checked+span::before{content:"";flex:none;width:.5rem;height:.5rem;border-radius:1.5px;transform:rotate(45deg);background:var(--c,var(--sheet-ink));box-shadow:0 0 0 1.5px #141516}
@@ -235,7 +235,7 @@
 </div>
 
 <!-- Le carte. data-campo è il nome della risposta nella mail e nel CRM. -->
-<div class="carta coperta" data-k="dove" data-taglio="brillante" data-campo="Dove vende"><div class="carta-in">
+<div class="carta coperta" data-k="dove" data-gemma="rubino" data-campo="Dove vende"><div class="carta-in">
 <div class="pcard-front"><fieldset aria-labelledby="q-1">
 <div class="pc-head"><h2 class="pcard-name" tabindex="-1">Dove vendi</h2><span class="pc-cost" aria-hidden="true"></span></div>
 <div class="pc-art" aria-hidden="true"><svg class="arte" viewBox="0 0 300 100" preserveAspectRatio="xMidYMid meet"></svg></div>
@@ -243,14 +243,14 @@
 <div class="pc-text">
 <p class="pc-rule" id="q-1">Dove vendi le carte oggi?</p>
 <div class="opt-row">
-<label class="opt-btn"><input type="checkbox" value="Negozio" data-c="#FFB23F"><span>Negozio</span></label>
-<label class="opt-btn"><input type="checkbox" value="E-commerce" data-c="#4FC3F7"><span>E-commerce</span></label>
-<label class="opt-btn"><input type="checkbox" value="Cardmarket" data-c="#5B7CFF"><span>Cardmarket</span></label>
-<label class="opt-btn"><input type="checkbox" value="CardTrader" data-c="#2EC4A6"><span>CardTrader</span></label>
-<label class="opt-btn"><input type="checkbox" value="eBay" data-c="#FFE14D"><span>eBay</span></label>
-<label class="opt-btn"><input type="checkbox" value="Vinted" data-c="#A97BFF"><span>Vinted</span></label>
-<label class="opt-btn"><input type="checkbox" value="Fiere" data-c="#FF5A4E"><span>Fiere</span></label>
-<label class="opt-btn"><input type="checkbox" value="Social e live" data-c="#FF6FD8"><span>Social e live</span></label>
+<label class="opt-btn"><input type="checkbox" value="Negozio"><span>Negozio</span></label>
+<label class="opt-btn"><input type="checkbox" value="E-commerce"><span>E-commerce</span></label>
+<label class="opt-btn"><input type="checkbox" value="Cardmarket"><span>Cardmarket</span></label>
+<label class="opt-btn"><input type="checkbox" value="CardTrader"><span>CardTrader</span></label>
+<label class="opt-btn"><input type="checkbox" value="eBay"><span>eBay</span></label>
+<label class="opt-btn"><input type="checkbox" value="Vinted"><span>Vinted</span></label>
+<label class="opt-btn"><input type="checkbox" value="Fiere"><span>Fiere</span></label>
+<label class="opt-btn"><input type="checkbox" value="Social e live"><span>Social e live</span></label>
 </div>
 <p class="pc-flavor">Anche più di uno.</p>
 </div>
@@ -259,7 +259,7 @@
 <div class="pcard-back" aria-hidden="true"></div>
 </div></div>
 
-<div class="carta carta-link coperta" data-k="link" data-taglio="cuscino" data-campo="Dove trovarlo"><div class="carta-in">
+<div class="carta carta-link coperta" data-k="link" data-gemma="zaffiro" data-campo="Dove trovarlo"><div class="carta-in">
 <div class="pcard-front"><fieldset aria-labelledby="q-link">
 <div class="pc-head"><h2 class="pcard-name" tabindex="-1">Dove ti troviamo</h2><span class="pc-cost" aria-hidden="true"></span></div>
 <div class="pc-art" aria-hidden="true"><svg class="arte" viewBox="0 0 300 100" preserveAspectRatio="xMidYMid meet"></svg></div>
@@ -267,15 +267,15 @@
 <div class="pc-text">
 <p class="pc-rule" id="q-link">Su quali canali ti troviamo adesso?</p>
 <div class="opt-row" id="canali" role="group" aria-labelledby="q-link">
-<label class="opt-btn"><input type="checkbox" value="Cardmarket" data-c="#5B7CFF"><span>Cardmarket</span></label>
-<label class="opt-btn"><input type="checkbox" value="CardTrader" data-c="#2EC4A6"><span>CardTrader</span></label>
-<label class="opt-btn"><input type="checkbox" value="Instagram" data-c="#FF6FD8"><span>Instagram</span></label>
-<label class="opt-btn"><input type="checkbox" value="Facebook" data-c="#E8E4D8"><span>Facebook</span></label>
-<label class="opt-btn"><input type="checkbox" value="Sito web" data-c="#4FC3F7"><span>Sito web</span></label>
-<label class="opt-btn"><input type="checkbox" value="eBay" data-c="#FFE14D"><span>eBay</span></label>
-<label class="opt-btn"><input type="checkbox" value="Vinted" data-c="#A97BFF"><span>Vinted</span></label>
-<label class="opt-btn"><input type="checkbox" value="TikTok" data-c="#FF5A4E"><span>TikTok</span></label>
-<label class="opt-btn"><input type="checkbox" value="YouTube o Twitch" data-c="#7CE36B"><span>YouTube o Twitch</span></label>
+<label class="opt-btn"><input type="checkbox" value="Cardmarket"><span>Cardmarket</span></label>
+<label class="opt-btn"><input type="checkbox" value="CardTrader"><span>CardTrader</span></label>
+<label class="opt-btn"><input type="checkbox" value="Instagram"><span>Instagram</span></label>
+<label class="opt-btn"><input type="checkbox" value="Facebook"><span>Facebook</span></label>
+<label class="opt-btn"><input type="checkbox" value="Sito web"><span>Sito web</span></label>
+<label class="opt-btn"><input type="checkbox" value="eBay"><span>eBay</span></label>
+<label class="opt-btn"><input type="checkbox" value="Vinted"><span>Vinted</span></label>
+<label class="opt-btn"><input type="checkbox" value="TikTok"><span>TikTok</span></label>
+<label class="opt-btn"><input type="checkbox" value="YouTube o Twitch"><span>YouTube o Twitch</span></label>
 </div>
 <input type="text" id="f-account" maxlength="200" autocomplete="off" placeholder="Account o nomi, come preferisci" aria-label="Account o nomi dei canali, facoltativo">
 </div>
@@ -284,7 +284,7 @@
 <div class="pcard-back" aria-hidden="true"></div>
 </div></div>
 
-<div class="carta coperta" data-k="strumenti" data-taglio="principessa" data-campo="Con cosa lavora"><div class="carta-in">
+<div class="carta coperta" data-k="strumenti" data-gemma="perla" data-campo="Con cosa lavora"><div class="carta-in">
 <div class="pcard-front"><fieldset aria-labelledby="q-2">
 <div class="pc-head"><h2 class="pcard-name" tabindex="-1">Con cosa lavori</h2><span class="pc-cost" aria-hidden="true"></span></div>
 <div class="pc-art" aria-hidden="true"><svg class="arte" viewBox="0 0 300 100" preserveAspectRatio="xMidYMid meet"></svg></div>
@@ -292,11 +292,11 @@
 <div class="pc-text">
 <p class="pc-rule" id="q-2">Dove tieni il conto di carte, prezzi e ordini?</p>
 <div class="opt-row">
-<label class="opt-btn"><input type="checkbox" value="Excel o Google Fogli" data-c="#7CE36B"><span>Excel o Google Fogli</span></label>
-<label class="opt-btn"><input type="checkbox" value="Un gestionale" data-c="#4FC3F7"><span>Un gestionale</span></label>
-<label class="opt-btn"><input type="checkbox" value="Cardmarket o CardTrader" data-c="#5B7CFF"><span>Cardmarket o CardTrader</span></label>
-<label class="opt-btn"><input type="checkbox" value="Carta e penna" data-c="#FFB23F"><span>Carta e penna</span></label>
-<label class="opt-btn"><input type="checkbox" value="A memoria" data-c="#A97BFF"><span>A memoria</span></label>
+<label class="opt-btn"><input type="checkbox" value="Excel o Google Fogli"><span>Excel o Google Fogli</span></label>
+<label class="opt-btn"><input type="checkbox" value="Un gestionale"><span>Un gestionale</span></label>
+<label class="opt-btn"><input type="checkbox" value="Cardmarket o CardTrader"><span>Cardmarket o CardTrader</span></label>
+<label class="opt-btn"><input type="checkbox" value="Carta e penna"><span>Carta e penna</span></label>
+<label class="opt-btn"><input type="checkbox" value="A memoria"><span>A memoria</span></label>
 </div>
 </div>
 <p class="pc-foot"><span aria-hidden="true">GGDB</span><span class="pc-n"></span></p>
@@ -304,7 +304,7 @@
 <div class="pcard-back" aria-hidden="true"></div>
 </div></div>
 
-<div class="carta carta-fitta coperta" data-k="tempo" data-taglio="quarzo" data-campo="Cosa porta via tempo"><div class="carta-in">
+<div class="carta carta-fitta coperta" data-k="tempo" data-gemma="giaietto" data-campo="Cosa porta via tempo"><div class="carta-in">
 <div class="pcard-front"><fieldset aria-labelledby="q-3">
 <div class="pc-head"><h2 class="pcard-name" tabindex="-1">Dove perdi tempo</h2><span class="pc-cost" aria-hidden="true"></span></div>
 <div class="pc-art" aria-hidden="true"><svg class="arte" viewBox="0 0 300 100" preserveAspectRatio="xMidYMid meet"></svg></div>
@@ -312,16 +312,16 @@
 <div class="pc-text">
 <p class="pc-rule" id="q-3">Cosa ti ruba più tempo?</p>
 <div class="opt-row">
-<label class="opt-btn"><input type="checkbox" value="Valutare collezioni" data-c="#FFB23F"><span>Valutare collezioni</span></label>
-<label class="opt-btn"><input type="checkbox" value="Caricare le carte" data-c="#4FC3F7"><span>Caricare le carte</span></label>
-<label class="opt-btn"><input type="checkbox" value="Aggiornare i prezzi" data-c="#FFE14D"><span>Aggiornare i prezzi</span></label>
-<label class="opt-btn"><input type="checkbox" value="Trovare le carte" data-c="#5B7CFF"><span>Trovare le carte</span></label>
-<label class="opt-btn"><input type="checkbox" value="Ordini e spedizioni" data-c="#2EC4A6"><span>Ordini e spedizioni</span></label>
-<label class="opt-btn"><input type="checkbox" value="Allineare le disponibilità" data-c="#A97BFF"><span>Allineare le disponibilità</span></label>
-<label class="opt-btn"><input type="checkbox" value="Rispondere ai clienti" data-c="#FF6FD8"><span>Rispondere ai clienti</span></label>
-<label class="opt-btn"><input type="checkbox" value="Fatture e conti" data-c="#7CE36B"><span>Fatture e conti</span></label>
-<label class="opt-btn"><input type="checkbox" value="Tornei ed eventi" data-c="#FF5A4E"><span>Tornei ed eventi</span></label>
-<label class="opt-btn"><input type="checkbox" value="Post e live" data-c="#E8E4D8"><span>Post e live</span></label>
+<label class="opt-btn"><input type="checkbox" value="Valutare collezioni"><span>Valutare collezioni</span></label>
+<label class="opt-btn"><input type="checkbox" value="Caricare le carte"><span>Caricare le carte</span></label>
+<label class="opt-btn"><input type="checkbox" value="Aggiornare i prezzi"><span>Aggiornare i prezzi</span></label>
+<label class="opt-btn"><input type="checkbox" value="Trovare le carte"><span>Trovare le carte</span></label>
+<label class="opt-btn"><input type="checkbox" value="Ordini e spedizioni"><span>Ordini e spedizioni</span></label>
+<label class="opt-btn"><input type="checkbox" value="Allineare le disponibilità"><span>Allineare le disponibilità</span></label>
+<label class="opt-btn"><input type="checkbox" value="Rispondere ai clienti"><span>Rispondere ai clienti</span></label>
+<label class="opt-btn"><input type="checkbox" value="Fatture e conti"><span>Fatture e conti</span></label>
+<label class="opt-btn"><input type="checkbox" value="Tornei ed eventi"><span>Tornei ed eventi</span></label>
+<label class="opt-btn"><input type="checkbox" value="Post e live"><span>Post e live</span></label>
 </div>
 </div>
 <p class="pc-foot"><span aria-hidden="true">GGDB</span><span class="pc-n"></span></p>
@@ -329,7 +329,7 @@
 <div class="pcard-back" aria-hidden="true"></div>
 </div></div>
 
-<div class="carta coperta" data-k="mossa" data-taglio="ottaedro" data-campo="Prima cosa da non fare più a mano"><div class="carta-in">
+<div class="carta coperta" data-k="mossa" data-gemma="smeraldo" data-campo="Prima cosa da non fare più a mano"><div class="carta-in">
 <div class="pcard-front"><fieldset>
 <div class="pc-head"><h2 class="pcard-name" tabindex="-1">La prima mossa</h2><span class="pc-cost" aria-hidden="true"></span></div>
 <div class="pc-art" aria-hidden="true"><svg class="arte" viewBox="0 0 300 100" preserveAspectRatio="xMidYMid meet"></svg></div>
@@ -344,7 +344,7 @@
 <div class="pcard-back" aria-hidden="true"></div>
 </div></div>
 
-<div class="carta carta-fine coperta" data-k="fine" data-taglio="grande"><div class="carta-in">
+<div class="carta carta-fine coperta" data-k="fine" data-gemma="oro"><div class="carta-in">
 <div class="pcard-front">
 <div class="pc-head"><h2 class="pcard-name" tabindex="-1">Fine turno</h2><span class="pc-cost" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M2.5 7.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
 <div class="pc-art" aria-hidden="true"><svg class="arte" viewBox="0 0 300 100" preserveAspectRatio="xMidYMid meet"></svg></div>
@@ -418,19 +418,17 @@
 
   var giocata = {}, cimitero = [], attiva = domande[0], spedito = false;
 
-  // ---- Gemme. Ogni carta ha una gemma che gira; le faccette prendono i colori delle scelte (data-c sulle opzioni,
-  // fuori dalla palette di proposito: servono solo all'illustrazione e ai simboli delle abilità).
-  // La gemma è un solido vero: si ruota, si tolgono le facce nascoste e ogni faccia prende la sua luce.
-  var NS = 'http://www.w3.org/2000/svg', LIME = '#C5F23A';
-  // anelli: [raggio, altezza, sfasamento] dall'alto in basso (sfasato di mezzo lato fa le faccette a triangolo); sopra: punta in alto (altrimenti tavola piatta); sotto: punta in basso.
-  // g: i lati sono un multiplo di g, almeno quanti i colori.
-  var TAGLI = {
-    brillante: {lati: 10, g: 2, anelli: [[.56, .36], [.82, .2, .5], [1, 0], [.55, -.48, .5]], sotto: -.95},
-    cuscino: {lati: 12, g: 4, anelli: [[.66, .26], [.86, .16, .5], [1, .05], [1, -.07], [.62, -.4, .5]], sotto: -.64},
-    principessa: {lati: 8, g: 4, anelli: [[.5, .46], [.78, .24, .5], [1, 0]], sotto: -.82},
-    quarzo: {lati: 6, g: 6, sopra: 1.08, anelli: [[.5, .58], [.5, -.46]], sotto: -.98, sdraiato: true},
-    ottaedro: {lati: 8, g: 4, sopra: .95, anelli: [[1, 0]], sotto: -.95},
-    grande: {lati: 12, g: 2, anelli: [[.56, .36], [.82, .2, .5], [1, 0], [.55, -.48, .5]], sotto: -.95}
+  // ---- Gemme. Ogni carta ha la sua gemma: un solido e un colore (rubino, zaffiro, perla, giaietto, smeraldo; la carta
+  // finale è una stella d'oro). Ogni opzione scelta accende il suo gruppo di facce, le altre restano fumé.
+  // Il solido è vero: si ruota, si tolgono le facce nascoste e ogni faccia prende la sua luce.
+  var NS = 'http://www.w3.org/2000/svg';
+  var GEMME = {
+    rubino: {solido: 'icosaedro', c: '#E8273C', luce: '#FF4A5C'},
+    zaffiro: {solido: 'anello', c: '#2F6BFF', luce: '#4F86FF'},
+    perla: {solido: 'cubo', c: '#EFE9DA', luce: '#FFF6DE'},
+    giaietto: {solido: 'quarzo', c: '#4A3F5C', luce: '#9A86C4'},
+    smeraldo: {solido: 'ottaedro', c: '#1FBF6A', luce: '#3EE08A'},
+    oro: {solido: 'stella', c: '#E8B64A', luce: '#FFD36A'}
   };
   var LUCE = norma([-.5, .7, .6]), META = norma([-.5, .7, 1.6]), INCLINA = .26;
   function norma(v) { var l = Math.hypot(v[0], v[1], v[2]) || 1; return [v[0] / l, v[1] / l, v[2] / l]; }
@@ -438,99 +436,163 @@
   function tono(c, k, w) { // k: luce sul colore, w: quanto va verso il bianco
     return 'rgb(' + c.map(function (v) { return Math.round(Math.min(255, v * k + (255 - v * k) * w)); }).join(',') + ')';
   }
-  function costruisci(t, m) {
-    var V = [], F = [], R = t.anelli, i, k;
-    R.forEach(function (a) { for (var j = 0; j < m; j++) { var ang = (j + .5 + (a[2] || 0)) * 2 * Math.PI / m; V.push([a[0] * Math.cos(ang), a[1], a[0] * Math.sin(ang)]); } });
-    function v(r, j) { return r * m + j % m; }
-    var giu = V.length; V.push([0, t.sotto, 0]);
-    var su = -1; if (t.sopra) { su = V.length; V.push([0, t.sopra, 0]); }
-    for (i = 0; i < m; i++) {
-      if (t.sopra) F.push({v: [su, v(0, i + 1), v(0, i)], l: i});
-      for (k = 0; k < R.length - 1; k++) {
-        var o1 = R[k][2] || 0, o2 = R[k + 1][2] || 0;
-        if (o1 === o2) F.push({v: [v(k, i), v(k, i + 1), v(k + 1, i + 1), v(k + 1, i)], l: i});
-        else if (o2 > o1) { F.push({v: [v(k, i), v(k, i + 1), v(k + 1, i)], l: i}); F.push({v: [v(k, i + 1), v(k + 1, i + 1), v(k + 1, i)], l: i}); }
-        else { F.push({v: [v(k, i), v(k + 1, i), v(k + 1, i + 1)], l: i}); F.push({v: [v(k, i), v(k, i + 1), v(k + 1, i + 1)], l: i}); }
-      }
-      F.push({v: [v(R.length - 1, i), v(R.length - 1, i + 1), giu], l: i});
-    }
-    if (!t.sopra) { var tav = []; for (i = 0; i < m; i++) tav.push(v(0, i)); F.push({v: tav, l: -1}); }
-    var mezzo = ((t.sopra || R[0][1]) + t.sotto) / 2;
+  function rotX(p, a) { var c = Math.cos(a), s = Math.sin(a); return [p[0], p[1] * c - p[2] * s, p[1] * s + p[2] * c]; }
+  function ruotaY(p, th) { var c = Math.cos(th), s = Math.sin(th); return [p[0] * c + p[2] * s, p[1], -p[0] * s + p[2] * c]; }
+  // Normali verso l'esterno: rispetto al centro del solido, o a f.ref (l'anello, che ha un buco).
+  function chiudi(V, F) {
+    var lo = [9, 9, 9], hi = [-9, -9, -9];
+    V.forEach(function (v) { for (var k = 0; k < 3; k++) { lo[k] = Math.min(lo[k], v[k]); hi[k] = Math.max(hi[k], v[k]); } });
+    var centro = [(lo[0] + hi[0]) / 2, (lo[1] + hi[1]) / 2, (lo[2] + hi[2]) / 2];
     F.forEach(function (f) {
       var a = V[f.v[0]], b = V[f.v[1]], c = V[f.v[2]];
       var u = [b[0] - a[0], b[1] - a[1], b[2] - a[2]], w = [c[0] - a[0], c[1] - a[1], c[2] - a[2]];
       var n = norma([u[1] * w[2] - u[2] * w[1], u[2] * w[0] - u[0] * w[2], u[0] * w[1] - u[1] * w[0]]);
       var cen = [0, 0, 0], q = f.v.length; f.v.forEach(function (j) { cen[0] += V[j][0] / q; cen[1] += V[j][1] / q; cen[2] += V[j][2] / q; });
-      if (n[0] * cen[0] + n[1] * (cen[1] - mezzo) + n[2] * cen[2] < 0) n = [-n[0], -n[1], -n[2]];
+      var r = f.ref || centro;
+      if (n[0] * (cen[0] - r[0]) + n[1] * (cen[1] - r[1]) + n[2] * (cen[2] - r[2]) < 0) n = [-n[0], -n[1], -n[2]];
       f.n = n;
     });
     return {V: V, F: F};
   }
-  function ruotaY(p, th) { var c = Math.cos(th), s = Math.sin(th); return [p[0] * c + p[2] * s, p[1], -p[0] * s + p[2] * c]; }
-  function gira(p, th, t) {
-    // sdraiato: la gemma gira sul suo asse lungo, messo in orizzontale e un po' di sbieco
+  // Solido a anelli: [raggio, altezza] dall'alto in basso, con le punte sopra e sotto. Un gruppo per lato.
+  function adAnelli(m, sopra, anelli, sotto) {
+    var V = [], F = [], i, k;
+    anelli.forEach(function (a) { for (var j = 0; j < m; j++) { var ang = (j + .5) * 2 * Math.PI / m; V.push([a[0] * Math.cos(ang), a[1], a[0] * Math.sin(ang)]); } });
+    function v(r, j) { return r * m + j % m; }
+    var giu = V.length; V.push([0, sotto, 0]); var su = V.length; V.push([0, sopra, 0]);
+    for (i = 0; i < m; i++) {
+      F.push({v: [su, v(0, i + 1), v(0, i)], l: i});
+      for (k = 0; k < anelli.length - 1; k++) F.push({v: [v(k, i), v(k, i + 1), v(k + 1, i + 1), v(k + 1, i)], l: i});
+      F.push({v: [v(anelli.length - 1, i), v(anelli.length - 1, i + 1), giu], l: i});
+    }
+    return chiudi(V, F);
+  }
+  var SOLIDI = {
+    // venti facce, come un dado da gioco
+    icosaedro: function () {
+      var p = (1 + Math.sqrt(5)) / 2, V = [], F = [], i, j, k;
+      [1, -1].forEach(function (a) { [1, -1].forEach(function (b) { V.push([0, a, b * p], [a, b * p, 0], [b * p, 0, a]); }); });
+      V = V.map(function (v) { return rotX(v, .55); });
+      function d(x, y) { return Math.hypot(V[x][0] - V[y][0], V[x][1] - V[y][1], V[x][2] - V[y][2]); }
+      for (i = 0; i < 12; i++) for (j = i + 1; j < 12; j++) for (k = j + 1; k < 12; k++)
+        if (Math.abs(d(i, j) - 2) < .01 && Math.abs(d(j, k) - 2) < .01 && Math.abs(d(i, k) - 2) < .01) F.push({v: [i, j, k], l: F.length});
+      return chiudi(V, F);
+    },
+    // un anello sfaccettato che rotola sul suo asse, sempre con il buco in vista
+    anello: function () {
+      var m = 18, k = 6, R = 1, r = .36, V = [], F = [], i, j;
+      for (i = 0; i < m; i++) for (j = 0; j < k; j++) {
+        var u = 2 * Math.PI * i / m, w = 2 * Math.PI * j / k;
+        V.push([(R + r * Math.cos(w)) * Math.cos(u), r * Math.sin(w), (R + r * Math.cos(w)) * Math.sin(u)]);
+      }
+      for (i = 0; i < m; i++) {
+        var um = 2 * Math.PI * (i + .5) / m, ref = [R * Math.cos(um), 0, R * Math.sin(um)];
+        for (j = 0; j < k; j++) F.push({v: [i * k + j, ((i + 1) % m) * k + j, ((i + 1) % m) * k + (j + 1) % k, i * k + (j + 1) % k], l: i, ref: ref});
+      }
+      return chiudi(V, F);
+    },
+    // un cubo a tasselli 3×3
+    cubo: function () {
+      var V = [], F = [], n = 0;
+      [0, 1, 2].forEach(function (ax) { [1, -1].forEach(function (s) {
+        for (var a = 0; a < 3; a++) for (var b = 0; b < 3; b++) {
+          var q = [[a, b], [a + 1, b], [a + 1, b + 1], [a, b + 1]].map(function (uv) {
+            var p = [0, 0, 0]; p[ax] = s; p[(ax + 1) % 3] = -1 + uv[0] * 2 / 3; p[(ax + 2) % 3] = -1 + uv[1] * 2 / 3; return p;
+          });
+          var base = V.length; V.push.apply(V, q);
+          F.push({v: [base, base + 1, base + 2, base + 3], l: (n * 7) % 54}); n++;
+        }
+      }); });
+      return chiudi(V, F);
+    },
+    // un cristallo lungo, sdraiato: gira sul suo asse
+    quarzo: function () { return adAnelli(10, 1.08, [[.5, .58], [.5, -.46]], -.98); },
+    ottaedro: function () { return adAnelli(8, .95, [[1, 0]], -.95); },
+    // stella a otto punte: un ottaedro con una piramide su ogni faccia
+    stella: function () {
+      var V = [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1]], F = [], l = 0;
+      [1, -1].forEach(function (sx) { [1, -1].forEach(function (sy) { [1, -1].forEach(function (sz) {
+        var a = sx > 0 ? 0 : 1, b = sy > 0 ? 2 : 3, c = sz > 0 ? 4 : 5, cima = V.length;
+        V.push([sx * 1.05, sy * 1.05, sz * 1.05]);
+        F.push({v: [cima, a, b], l: l}, {v: [cima, b, c], l: l}, {v: [cima, c, a], l: l}); l++;
+      }); }); });
+      V = V.map(function (v) { return rotX(v, .62); });
+      return chiudi(V, F);
+    }
+  };
+  function gira(p, th, g) {
     var q = ruotaY(p, th);
-    if (t && t.sdraiato) q = ruotaY([q[1], -q[0], q[2]], .42);
+    if (g && g.sdraiato) q = ruotaY([q[1], -q[0], q[2]], .42);
+    if (g && g.anello) q = ruotaY(rotX(q, 1.12), .38 * Math.sin(th * .6));
     var ci = Math.cos(INCLINA), si = Math.sin(INCLINA);
     return [q[0], q[1] * ci - q[2] * si, q[1] * si + q[2] * ci];
   }
 
   var gemme = [];
   function gemmaDi(c) { for (var i = 0; i < gemme.length; i++) if (gemme[i].card === c) return gemme[i]; return null; }
-  // Colori della gemma: le scelte della carta; la carta della mossa è lime e si carica mentre scrivi;
-  // la carta finale raccoglie i colori di tutta la partita.
-  function coloriDi(g) {
-    if (g.card === fine) {
-      var tutti = [];
-      domande.forEach(function (c) {
-        coloriDi(gemmaDi(c) || {card: c}).forEach(function (x) { if (tutti.indexOf(x) < 0) tutti.push(x); });
-      });
-      return tutti;
-    }
-    var scelte = Array.prototype.filter.call(g.card.querySelectorAll('.opt-row input'), function (i) { return i.checked; });
-    if (scelte.length) return scelte.map(function (i) { return i.dataset.c; });
-    var area = g.card.querySelector('textarea');
-    return area && area.value.trim() ? [LIME] : [];
+  function coloreCarta(c) { return GEMME[c.dataset.gemma].c; }
+  function carica(c) { // la mossa si accende mentre scrivi
+    var area = c.querySelector('textarea');
+    return area ? Math.min(1, area.value.trim().length / 140) : 0;
   }
-  function carica(g) { // quante faccette della mossa sono accese
-    var area = g.card.querySelector('textarea');
-    return area ? Math.min(1, area.value.trim().length / 140) : 1;
+  // Colori delle carte con una risposta: diventano le punte della stella finale.
+  function giocati() {
+    return domande.filter(function (c) { return risposta(c); }).map(coloreCarta);
+  }
+  // Stato della gemma: quali gruppi di facce sono accesi e di che colore.
+  function statoGemma(g) {
+    var c = g.card, col = coloreCarta(c);
+    if (c === fine) {
+      var gc = giocati();
+      return {acceso: function () { return gc.length > 0; }, colore: function (l) { return l >= 0 && gc.length ? gc[l % gc.length] : col; }, quanti: gc.length, di: 5};
+    }
+    var opz = c.querySelectorAll('.opt-row input'), su = [];
+    if (opz.length) {
+      Array.prototype.forEach.call(opz, function (i, k) { if (i.checked) su.push(k); });
+      return {acceso: function (l) { return su.indexOf(l % opz.length) >= 0; }, colore: function () { return col; }, quanti: su.length, di: opz.length};
+    }
+    var accesi = Math.ceil(8 * carica(c));
+    return {acceso: function (l) { return l % 8 < accesi; }, colore: function () { return col; }, quanti: accesi, di: 8};
   }
   function disegna(g, ora) {
-    var col = coloriDi(g), n = col.length, t = g.t;
-    var m = t.g * Math.ceil(Math.max(t.lati, n) / t.g);
-    var mesh = g.cache[m] || (g.cache[m] = costruisci(t, m));
-    var p = Math.min(1, Math.max(0, (ora - g.colpo) / 420)), s = t.s * (1 + .1 * Math.sin(Math.PI * p));
-    var cy = t.cy + (riduci ? 0 : Math.sin(ora / 700 + g.th * .2) * 1.6);
-    var P = mesh.V.map(function (v) { var q = gira(v, g.th, t); return [150 + q[0] * s, cy - q[1] * s, q[2]]; });
-    var accese = Math.ceil(m * carica(g)), out = [];
+    var st = g.st, mesh = g.mesh;
+    var p = Math.min(1, Math.max(0, (ora - g.colpo) / 420)), s = g.s * (1 + .1 * Math.sin(Math.PI * p));
+    var cy = g.cy + (riduci ? 0 : Math.sin(ora / 700 + g.th * .2) * 1.6);
+    var P = mesh.V.map(function (v) { var q = gira(v, g.th, g); return [150 + q[0] * s, cy - q[1] * s, q[2]]; });
+    var out = [];
     mesh.F.forEach(function (f) {
-      var nn = gira(f.n, g.th, t);
+      var nn = gira(f.n, g.th, g);
       if (nn[2] <= .01) return;
       var z = 0; f.v.forEach(function (j) { z += P[j][2]; }); z /= f.v.length;
       var punti = f.v.map(function (j) { return P[j][0].toFixed(1) + ',' + P[j][1].toFixed(1); }).join(' ');
-      if (!n) { out.push([z, '<polygon points="' + punti + '" fill="rgba(255,255,255,.025)" stroke="#5d5f64" stroke-width=".8" stroke-dasharray="2.5 2" stroke-linejoin="round"/>']); return; }
       var d = Math.max(0, nn[0] * LUCE[0] + nn[1] * LUCE[1] + nn[2] * LUCE[2]);
       var sp = Math.pow(Math.max(0, nn[0] * META[0] + nn[1] * META[1] + nn[2] * META[2]), 16);
-      var base = f.l < 0 ? rgb(col[0]) : rgb(col[f.l % n]), spenta = f.l >= 0 && f.l >= accese;
-      if (spenta) base = [40, 42, 47];
-      var fill = tono(base, Math.min(1.15, .3 + .72 * d + .32 * nn[2]), Math.min(.9, (f.l < 0 ? .32 : 0) + sp * (spenta ? .35 : 1)));
-      out.push([z, '<polygon points="' + punti + '" fill="' + fill + '" stroke="' + (spenta ? 'rgba(197,242,58,.45)' : 'rgba(12,12,14,.55)') + '" stroke-width="' + (spenta ? '.8' : '.6') + '" stroke-linejoin="round"/>']);
+      var base = rgb(st.colore(f.l)), fill, bordo;
+      if (st.acceso(f.l)) {
+        fill = tono(base, Math.min(1.2, .34 + .7 * d + .3 * nn[2]), Math.min(.9, sp));
+        bordo = 'stroke="rgba(10,10,12,.5)" stroke-width=".6"';
+      } else { // fumé: la stessa gemma, spenta
+        fill = tono(base, .16 + .3 * d + .1 * nn[2], sp * .22);
+        bordo = 'stroke="rgba(' + base.join(',') + ',.38)" stroke-width=".7"';
+      }
+      out.push([z, '<polygon points="' + punti + '" fill="' + fill + '" ' + bordo + ' stroke-linejoin="round"/>']);
     });
     out.sort(function (a, b) { return a[0] - b[0]; });
     g.corpo.innerHTML = out.map(function (o) { return o[1]; }).join('');
-    // l'alone sotto prende la media dei colori
-    var media = [0, 0, 0]; col.forEach(function (c) { var r = rgb(c); media[0] += r[0]; media[1] += r[1]; media[2] += r[2]; });
-    g.alone.setAttribute('stop-color', n ? 'rgb(' + media.map(function (v) { return Math.round(v / n); }).join(',') + ')' : '#5d5f64');
-    g.alone.setAttribute('stop-opacity', n ? '.55' : '.18');
-    var bagliore = n ? 'drop-shadow(0 0 6px rgba(' + media.map(function (v) { return Math.round(v / n); }).join(',') + ',.6))' : 'none';
-    if (g.bagliore !== bagliore) { g.corpo.style.filter = bagliore; g.bagliore = bagliore; }
+  }
+  // Alone e bagliore crescono con le facce accese.
+  function alone(g) {
+    var x = g.st.quanti / Math.max(1, g.st.di), luce = GEMME[g.card.dataset.gemma].luce;
+    g.stop.forEach(function (s) { s.setAttribute('stop-color', luce); });
+    g.stop[0].setAttribute('stop-opacity', (.12 + .5 * Math.min(1, x * 1.6)).toFixed(2));
+    var r = rgb(luce).join(',');
+    g.corpo.style.filter = g.st.quanti ? 'drop-shadow(0 0 ' + (3 + 5 * Math.min(1, x * 1.6)).toFixed(1) + 'px rgba(' + r + ',.6))' : 'none';
   }
   function scintille(g, colore) {
     if (riduci) return;
     for (var i = 0; i < 7; i++) {
       var a = Math.random() * 2 * Math.PI, d = 36 + Math.random() * 30, p = document.createElementNS(NS, 'path');
-      p.setAttribute('d', 'M150 ' + (g.t.cy - 4.5) + 'l1.3 3.2 3.2 1.3-3.2 1.3-1.3 3.2-1.3-3.2-3.2-1.3 3.2-1.3z');
+      p.setAttribute('d', 'M150 ' + (g.cy - 4.5) + 'l1.3 3.2 3.2 1.3-3.2 1.3-1.3 3.2-1.3-3.2-3.2-1.3 3.2-1.3z');
       p.setAttribute('fill', i % 3 ? colore : '#fff');
       p.setAttribute('class', 'scintilla');
       p.style.setProperty('--dx', (Math.cos(a) * d).toFixed(1) + 'px');
@@ -542,35 +604,28 @@
   }
   var STELLE = '<g fill="#4a4c51"><circle cx="26" cy="14" r="1"/><circle cx="64" cy="70" r=".8"/><circle cx="92" cy="22" r=".7"/><circle cx="214" cy="16" r="1"/><circle cx="246" cy="64" r=".8"/><circle cx="276" cy="30" r=".7"/></g>';
   carte.forEach(function (c, i) {
-    var svg = c.querySelector('svg.arte'); if (!svg) return;
-    var t = TAGLI[c.dataset.taglio] || TAGLI.brillante;
-    if (!t.misurato) {
-      var mm = costruisci(t, t.lati), alto = -9, basso = 9, largo = 0;
-      for (var a = 0; a < 24; a++) mm.V.forEach(function (v) { var q = gira(v, a * Math.PI / 12, t); alto = Math.max(alto, q[1]); basso = Math.min(basso, q[1]); largo = Math.max(largo, Math.abs(q[0])); });
-      t.s = Math.min(76 / (alto - basso), 120 / largo); t.cy = 48 + (alto + basso) / 2 * t.s; t.fondo = t.cy - basso * t.s; t.misurato = true;
-    }
+    var svg = c.querySelector('svg.arte'), gm = GEMME[c.dataset.gemma]; if (!svg || !gm) return;
+    c.style.setProperty('--c', gm.c);
+    var g = {card: c, mesh: SOLIDI[gm.solido](), sdraiato: gm.solido === 'quarzo', anello: gm.solido === 'anello', th: i * 1.3, spinta: 0, colpo: -1e9};
+    // misura: il solido riempie l'altezza dell'illustrazione a qualunque rotazione
+    var alto = -9, basso = 9, largo = 0;
+    for (var a = 0; a < 24; a++) g.mesh.V.forEach(function (v) { var q = gira(v, a * Math.PI / 12, g); alto = Math.max(alto, q[1]); basso = Math.min(basso, q[1]); largo = Math.max(largo, Math.abs(q[0])); });
+    g.s = Math.min(76 / (alto - basso), 120 / largo); g.cy = 48 + (alto + basso) / 2 * g.s;
     svg.innerHTML = '<defs><radialGradient id="alone-' + i + '"><stop offset="0"/><stop offset="1" stop-opacity="0"/></radialGradient></defs>' + STELLE +
-      '<ellipse cx="150" cy="' + (t.fondo + 3) + '" rx="' + (t.s * 2.2) + '" ry="9" fill="url(#alone-' + i + ')"/><g></g><g></g>';
+      '<ellipse cx="150" cy="' + (g.cy - basso * g.s + 3).toFixed(1) + '" rx="' + (g.s * 2.2).toFixed(1) + '" ry="9" fill="url(#alone-' + i + ')"/><g></g><g></g>';
     var gs = svg.querySelectorAll('g');
-    var g = {card: c, t: t, th: i * 1.3, spinta: 0, colpo: -1e9, cache: {}, alone: svg.querySelector('stop'),
-      corpo: gs[1], scintille: gs[2], quanti: 0};
-    g.stop2 = svg.querySelectorAll('stop')[1];
+    g.corpo = gs[1]; g.scintille = gs[2]; g.stop = Array.prototype.slice.call(svg.querySelectorAll('stop'));
+    g.st = statoGemma(g);
     gemme.push(g);
   });
-  // Le gemme si colorano anche sull'alone: il secondo stop segue il primo.
-  function aggiornaGemma(g, ora) { disegna(g, ora); g.stop2.setAttribute('stop-color', g.alone.getAttribute('stop-color')); }
   // Una scelta in più fa girare la gemma più forte, la fa pulsare e lancia scintille del suo colore.
   function sceltaCambiata(c) {
     var g = gemmaDi(c); if (!g) return;
-    var col = coloriDi(g), ora = performance.now(), quanti = col.length + Math.ceil(10 * carica(g));
-    if (quanti > g.quanti) {
-      g.colpo = ora; g.spinta = 6;
-      var nuovo = col.filter(function (x) { return g.ultimi.indexOf(x) < 0; })[0] || col[col.length - 1];
-      if (nuovo) scintille(g, nuovo);
-    }
-    g.quanti = quanti; g.ultimi = col;
-    aggiornaGemma(g, ora);
-    var gf = gemmaDi(fine); if (gf) { gf.ultimi = coloriDi(gf); aggiornaGemma(gf, ora); }
+    var prima = g.st.quanti, ora = performance.now();
+    g.st = statoGemma(g);
+    if (g.st.quanti > prima) { g.colpo = ora; g.spinta = 6; scintille(g, GEMME[c.dataset.gemma].luce); }
+    alone(g); disegna(g, ora);
+    var gf = gemmaDi(fine); if (gf) { gf.st = statoGemma(gf); alone(gf); disegna(gf, ora); }
   }
   var ultimoGiro = performance.now();
   function giro(ora) {
@@ -578,11 +633,11 @@
     gemme.forEach(function (g) {
       if (g.card !== attiva && !(spedito && g.card === fine)) return;
       g.th += dt * (.5 + g.spinta); g.spinta *= Math.pow(.03, dt);
-      aggiornaGemma(g, ora);
+      disegna(g, ora);
     });
     requestAnimationFrame(giro);
   }
-  gemme.forEach(function (g) { g.ultimi = coloriDi(g); g.quanti = g.ultimi.length; aggiornaGemma(g, 0); });
+  gemme.forEach(function (g) { alone(g); disegna(g, 0); });
   if (!riduci) requestAnimationFrame(giro);
 
   // ---- La carta davanti si inclina sotto il puntatore, con un riflesso che lo segue.
@@ -613,7 +668,6 @@
   // (con il loro simbolo, che va anche in alto al posto del numero). La domanda scende in fondo, come testo di colore.
   var occupato = false;
   function pip(colore) { var p = document.createElement('span'); p.className = 'pip'; p.style.setProperty('--c', colore); return p; }
-  tavolo.querySelectorAll('.opt-row input[data-c]').forEach(function (i) { i.parentNode.style.setProperty('--c', i.dataset.c); });
   function trasforma(c, poi) {
     var testo = c.querySelector('.pc-text'), ul = testo.querySelector('.abilita'), costi = c.querySelector('.costi');
     if (!ul) {
@@ -627,7 +681,7 @@
     var voci = [], da = {}, opzioni = Array.prototype.slice.call(c.querySelectorAll('.opt-row .opt-btn'));
     opzioni.forEach(function (l, i) {
       var inp = l.querySelector('input');
-      if (inp.checked) { voci.push({n: inp.value, c: inp.dataset.c}); da[inp.value] = l.getBoundingClientRect(); return; }
+      if (inp.checked) { voci.push({n: inp.value, c: coloreCarta(c)}); da[inp.value] = l.getBoundingClientRect(); return; }
       if (riduci) return;
       l.style.setProperty('--dx', ((i % 2 ? 1 : -1) * (8 + Math.random() * 22)).toFixed(0) + 'px');
       l.style.setProperty('--r', ((Math.random() - .5) * 60).toFixed(0) + 'deg');
@@ -635,7 +689,7 @@
       l.classList.add('via');
     });
     var area = c.querySelector('textarea');
-    if (area) voci.push({n: area.value.trim(), c: LIME, testo: true});
+    if (area) voci.push({n: area.value.trim(), c: coloreCarta(c), testo: true});
     voci.forEach(function (v) {
       var li = document.createElement('li'); li.appendChild(pip(v.c));
       var s = document.createElement('span'); s.textContent = v.n; li.appendChild(s);
@@ -905,7 +959,7 @@
         mostra('invio', false); mostra('grazie', true);
         stato.textContent = 'Risposte inviate.';
         var gf = gemmaDi(fine);
-        if (gf) { gf.colpo = performance.now(); gf.spinta = 9; coloriDi(gf).concat([LIME]).forEach(function (x, i) { setTimeout(function () { scintille(gf, x); }, i * 90); }); }
+        if (gf) { gf.colpo = performance.now(); gf.spinta = 9; giocati().concat([GEMME.oro.luce]).forEach(function (x, i) { setTimeout(function () { scintille(gf, x); }, i * 90); }); }
         disponi();
         fine.querySelector('.pcard-name').focus({preventScroll: true});
       } else { aggiornaBottone(); alternativa(dati, esito.mail); }
