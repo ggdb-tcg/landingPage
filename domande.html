@@ -415,13 +415,14 @@
   var giocata = {}, cimitero = [], attiva = domande[0], spedito = false;
 
   // ---- Gemme. Ogni carta ha la sua gemma: un solido e un colore (rubino, zaffiro, perla, giaietto, smeraldo; la carta
-  // finale è una stella d'oro). Ogni opzione scelta accende il suo gruppo di facce, le altre restano fumé.
+  // finale è una stella d'oro). La gemma è sempre intera e del suo colore: ogni scelta in più la taglia più fine,
+  // con più facce e più dettagli. Due scelte danno una gemma finita, più semplice di una con cinque.
   // Il solido è vero: si ruota, si tolgono le facce nascoste e ogni faccia prende la sua luce.
   var NS = 'http://www.w3.org/2000/svg';
   var GEMME = {
     rubino: {solido: 'icosaedro', c: '#E8273C', luce: '#FF4A5C'},
     zaffiro: {solido: 'anello', c: '#2F6BFF', luce: '#4F86FF'},
-    perla: {solido: 'cubo', c: '#EFE9DA', luce: '#FFF6DE'},
+    perla: {solido: 'perla', c: '#EFE9DA', luce: '#FFF6DE'},
     giaietto: {solido: 'quarzo', c: '#4A3F5C', luce: '#9A86C4'},
     smeraldo: {solido: 'ottaedro', c: '#1FBF6A', luce: '#3EE08A'},
     oro: {solido: 'stella', c: '#E8B64A', luce: '#FFD36A'}
@@ -434,7 +435,7 @@
   }
   function rotX(p, a) { var c = Math.cos(a), s = Math.sin(a); return [p[0], p[1] * c - p[2] * s, p[1] * s + p[2] * c]; }
   function ruotaY(p, th) { var c = Math.cos(th), s = Math.sin(th); return [p[0] * c + p[2] * s, p[1], -p[0] * s + p[2] * c]; }
-  // Normali verso l'esterno: rispetto al centro del solido, o a f.ref (l'anello, che ha un buco).
+  // Normali verso l'esterno: rispetto al centro del solido, o a f.ref (l'anello, che ha un buco, e la sua pietra).
   function chiudi(V, F) {
     var lo = [9, 9, 9], hi = [-9, -9, -9];
     V.forEach(function (v) { for (var k = 0; k < 3; k++) { lo[k] = Math.min(lo[k], v[k]); hi[k] = Math.max(hi[k], v[k]); } });
@@ -450,71 +451,155 @@
     });
     return {V: V, F: F};
   }
-  // Solido a anelli: [raggio, altezza] dall'alto in basso, con le punte sopra e sotto. Un gruppo per lato.
+  // Vertici condivisi: lo stesso punto calcolato da due facce diventa un solo vertice.
+  function vertici() {
+    var V = [], chiavi = {};
+    return {V: V, id: function (q) {
+      var key = q.map(function (x) { return Math.round(x * 1e4); }).join();
+      if (!(key in chiavi)) { chiavi[key] = V.length; V.push(q); }
+      return chiavi[key];
+    }};
+  }
+  // Solido a anelli: [raggio, altezza] dall'alto in basso, con le punte sopra e sotto.
   function adAnelli(m, sopra, anelli, sotto) {
     var V = [], F = [], i, k;
     anelli.forEach(function (a) { for (var j = 0; j < m; j++) { var ang = (j + .5) * 2 * Math.PI / m; V.push([a[0] * Math.cos(ang), a[1], a[0] * Math.sin(ang)]); } });
     function v(r, j) { return r * m + j % m; }
     var giu = V.length; V.push([0, sotto, 0]); var su = V.length; V.push([0, sopra, 0]);
     for (i = 0; i < m; i++) {
-      F.push({v: [su, v(0, i + 1), v(0, i)], l: i});
-      for (k = 0; k < anelli.length - 1; k++) F.push({v: [v(k, i), v(k, i + 1), v(k + 1, i + 1), v(k + 1, i)], l: i});
-      F.push({v: [v(anelli.length - 1, i), v(anelli.length - 1, i + 1), giu], l: i});
+      F.push({v: [su, v(0, i + 1), v(0, i)]});
+      for (k = 0; k < anelli.length - 1; k++) F.push({v: [v(k, i), v(k, i + 1), v(k + 1, i + 1), v(k + 1, i)]});
+      F.push({v: [v(anelli.length - 1, i), v(anelli.length - 1, i + 1), giu]});
     }
     return chiudi(V, F);
   }
-  var SOLIDI = {
-    // venti facce, come un dado da gioco
-    icosaedro: function () {
-      var p = (1 + Math.sqrt(5)) / 2, V = [], F = [], i, j, k;
-      [1, -1].forEach(function (a) { [1, -1].forEach(function (b) { V.push([0, a, b * p], [a, b * p, 0], [b * p, 0, a]); }); });
-      V = V.map(function (v) { return rotX(v, .55); });
-      function d(x, y) { return Math.hypot(V[x][0] - V[y][0], V[x][1] - V[y][1], V[x][2] - V[y][2]); }
-      for (i = 0; i < 12; i++) for (j = i + 1; j < 12; j++) for (k = j + 1; k < 12; k++)
-        if (Math.abs(d(i, j) - 2) < .01 && Math.abs(d(j, k) - 2) < .01 && Math.abs(d(i, k) - 2) < .01) F.push({v: [i, j, k], l: F.length});
-      return chiudi(V, F);
-    },
-    // un anello sfaccettato che rotola sul suo asse, sempre con il buco in vista
-    anello: function () {
-      var m = 18, k = 6, R = 1, r = .36, V = [], F = [], i, j;
-      for (i = 0; i < m; i++) for (j = 0; j < k; j++) {
-        var u = 2 * Math.PI * i / m, w = 2 * Math.PI * j / k;
-        V.push([(R + r * Math.cos(w)) * Math.cos(u), r * Math.sin(w), (R + r * Math.cos(w)) * Math.sin(u)]);
-      }
-      for (i = 0; i < m; i++) {
-        var um = 2 * Math.PI * (i + .5) / m, ref = [R * Math.cos(um), 0, R * Math.sin(um)];
-        for (j = 0; j < k; j++) F.push({v: [i * k + j, ((i + 1) % m) * k + j, ((i + 1) % m) * k + (j + 1) % k, i * k + (j + 1) % k], l: i, ref: ref});
-      }
-      return chiudi(V, F);
-    },
-    // un cubo a tasselli 3×3
-    cubo: function () {
-      var V = [], F = [], n = 0;
-      [0, 1, 2].forEach(function (ax) { [1, -1].forEach(function (s) {
-        for (var a = 0; a < 3; a++) for (var b = 0; b < 3; b++) {
-          var q = [[a, b], [a + 1, b], [a + 1, b + 1], [a, b + 1]].map(function (uv) {
-            var p = [0, 0, 0]; p[ax] = s; p[(ax + 1) % 3] = -1 + uv[0] * 2 / 3; p[(ax + 2) % 3] = -1 + uv[1] * 2 / 3; return p;
-          });
-          var base = V.length; V.push.apply(V, q);
-          F.push({v: [base, base + 1, base + 2, base + 3], l: (n * 7) % 54}); n++;
-        }
-      }); });
-      return chiudi(V, F);
-    },
-    // un cristallo lungo, sdraiato: gira sul suo asse
-    quarzo: function () { return adAnelli(10, 1.08, [[.5, .58], [.5, -.46]], -.98); },
-    ottaedro: function () { return adAnelli(8, .95, [[1, 0]], -.95); },
-    // stella a otto punte: un ottaedro con una piramide su ogni faccia
-    stella: function () {
-      var V = [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1]], F = [], l = 0;
-      [1, -1].forEach(function (sx) { [1, -1].forEach(function (sy) { [1, -1].forEach(function (sz) {
-        var a = sx > 0 ? 0 : 1, b = sy > 0 ? 2 : 3, c = sz > 0 ? 4 : 5, cima = V.length;
-        V.push([sx * 1.05, sy * 1.05, sz * 1.05]);
-        F.push({v: [cima, a, b], l: l}, {v: [cima, b, c], l: l}, {v: [cima, c, a], l: l}); l++;
-      }); }); });
-      V = V.map(function (v) { return rotX(v, .62); });
-      return chiudi(V, F);
+  function icosaedro() {
+    var p = (1 + Math.sqrt(5)) / 2, V = [], F = [], i, j, k;
+    [1, -1].forEach(function (a) { [1, -1].forEach(function (b) { V.push([0, a, b * p], [a, b * p, 0], [b * p, 0, a]); }); });
+    V = V.map(function (v) { return rotX(v, .55); });
+    function d(x, y) { return Math.hypot(V[x][0] - V[y][0], V[x][1] - V[y][1], V[x][2] - V[y][2]); }
+    for (i = 0; i < 12; i++) for (j = i + 1; j < 12; j++) for (k = j + 1; k < 12; k++)
+      if (Math.abs(d(i, j) - 2) < .01 && Math.abs(d(j, k) - 2) < .01 && Math.abs(d(i, k) - 2) < .01) F.push({v: [i, j, k]});
+    return chiudi(V, F);
+  }
+  // Ogni triangolo diviso in f×f, gonfiato verso la sfera di 'gonfia' (0 piatto, 1 sfera).
+  function geodesica(M, f, gonfia) {
+    var R = Math.hypot(M.V[0][0], M.V[0][1], M.V[0][2]), vv = vertici(), F = [];
+    function P(a, b, c, i, j) {
+      var w = f - i - j, p = [0, 1, 2].map(function (x) { return (a[x] * w + b[x] * i + c[x] * j) / f; });
+      var k = (1 - gonfia) + gonfia * R / Math.hypot(p[0], p[1], p[2]);
+      return vv.id([p[0] * k, p[1] * k, p[2] * k]);
     }
+    M.F.forEach(function (fc) {
+      var a = M.V[fc.v[0]], b = M.V[fc.v[1]], c = M.V[fc.v[2]];
+      for (var i = 0; i < f; i++) for (var j = 0; j < f - i; j++) {
+        F.push({v: [P(a, b, c, i, j), P(a, b, c, i + 1, j), P(a, b, c, i, j + 1)]});
+        if (j < f - i - 1) F.push({v: [P(a, b, c, i + 1, j), P(a, b, c, i + 1, j + 1), P(a, b, c, i, j + 1)]});
+      }
+    });
+    return chiudi(vv.V, F);
+  }
+  // Una punta bassa su ogni faccia: ogni faccia diventa tre o quattro faccette.
+  function kis(M, h) {
+    var V = M.V.slice(), F = [];
+    M.F.forEach(function (f) {
+      var c = [0, 0, 0], q = f.v.length;
+      f.v.forEach(function (j) { for (var x = 0; x < 3; x++) c[x] += M.V[j][x] / q; });
+      var e = Math.hypot(M.V[f.v[0]][0] - c[0], M.V[f.v[0]][1] - c[1], M.V[f.v[0]][2] - c[2]) * h, t = V.length;
+      V.push([c[0] + f.n[0] * e, c[1] + f.n[1] * e, c[2] + f.n[2] * e]);
+      for (var i = 0; i < q; i++) F.push({v: [t, f.v[i], f.v[(i + 1) % q]]});
+    });
+    return chiudi(V, F);
+  }
+  // Anello sfaccettato: m spicchi, k lati del tubo. Al taglio più fine porta una pietra chiara.
+  function anello(m, k, pietra) {
+    var R = 1, r = .36, V = [], F = [], i, j;
+    for (i = 0; i < m; i++) for (j = 0; j < k; j++) {
+      var u = 2 * Math.PI * i / m, w = 2 * Math.PI * j / k;
+      V.push([(R + r * Math.cos(w)) * Math.cos(u), r * Math.sin(w), (R + r * Math.cos(w)) * Math.sin(u)]);
+    }
+    for (i = 0; i < m; i++) {
+      var um = 2 * Math.PI * (i + .5) / m, ref = [R * Math.cos(um), 0, R * Math.sin(um)];
+      for (j = 0; j < k; j++) F.push({v: [i * k + j, ((i + 1) % m) * k + j, ((i + 1) % m) * k + (j + 1) % k, i * k + (j + 1) % k], ref: ref});
+    }
+    if (pietra) {
+      var x0 = R + r - .04, cen = [x0 + .2, 0, 0], b = V.length, q = 6;
+      V.push([x0 + .5, 0, 0], [x0 - .06, 0, 0]);
+      for (j = 0; j < q; j++) { var a = 2 * Math.PI * (j + .5) / q; V.push([x0 + .2, .26 * Math.cos(a), .26 * Math.sin(a)]); }
+      for (j = 0; j < q; j++) {
+        var p1 = b + 2 + j, p2 = b + 2 + (j + 1) % q;
+        F.push({v: [b, p1, p2], ref: cen, col: '#F4F1EA'}, {v: [b + 1, p2, p1], ref: cen, col: '#F4F1EA'});
+      }
+    }
+    return chiudi(V, F);
+  }
+  // Un cubo che si arrotonda verso la perla: n tasselli per lato, t quanto è tondo.
+  function perla(n, t) {
+    var vv = vertici(), F = [];
+    function P(p) { var k = (1 - t) + t * 1.22 / Math.hypot(p[0], p[1], p[2]); return vv.id([p[0] * k, p[1] * k, p[2] * k]); }
+    [0, 1, 2].forEach(function (ax) { [1, -1].forEach(function (s) {
+      for (var a = 0; a < n; a++) for (var b = 0; b < n; b++) {
+        F.push({v: [[a, b], [a + 1, b], [a + 1, b + 1], [a, b + 1]].map(function (uv) {
+          var p = [0, 0, 0]; p[ax] = s; p[(ax + 1) % 3] = -1 + uv[0] * 2 / n; p[(ax + 2) % 3] = -1 + uv[1] * 2 / n; return P(p);
+        })});
+      }
+    }); });
+    return chiudi(vv.V, F);
+  }
+  // Stella a otto punte: un ottaedro con una piramide su ogni faccia, alta s (a .34 è quasi piatta).
+  function stella(s) {
+    var V = [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1]], F = [], l = 0;
+    [1, -1].forEach(function (sx) { [1, -1].forEach(function (sy) { [1, -1].forEach(function (sz) {
+      var a = sx > 0 ? 0 : 1, b = sy > 0 ? 2 : 3, c = sz > 0 ? 4 : 5, cima = V.length;
+      V.push([sx * s, sy * s, sz * s]);
+      F.push({v: [cima, a, b], l: l}, {v: [cima, b, c], l: l}, {v: [cima, c, a], l: l}); l++;
+    }); }); });
+    V = V.map(function (v) { return rotX(v, .62); });
+    return chiudi(V, F);
+  }
+  // Un cristallo piccolo che spunta dal fianco del quarzo: alto y sull'asse, girato di ang, grande k.
+  function cristallo(y, ang, k) {
+    var M = adAnelli(6, 1.25, [[.36, .74], [.36, -.4]], -.5);
+    function r(p) { return ruotaY(rotX(p, .7), ang); }
+    var base = ruotaY([0, y, .36], ang), cen = r([0, .2 * k, 0]);
+    M.V = M.V.map(function (v) { var q = r([v[0] * k, v[1] * k + .5 * k, v[2] * k]); return [q[0] + base[0], q[1] + base[1], q[2] + base[2]]; });
+    M.F.forEach(function (f) { f.n = r(f.n); f.ref = [cen[0] + base[0], cen[1] + base[1], cen[2] + base[2]]; });
+    return M;
+  }
+  function unisci(lista) {
+    var V = [], F = [];
+    lista.forEach(function (M) {
+      var o = V.length; V.push.apply(V, M.V);
+      M.F.forEach(function (f) { F.push({v: f.v.map(function (j) { return j + o; }), n: f.n, ref: f.ref, col: f.col, l: f.l}); });
+    });
+    return {V: V, F: F};
+  }
+  // I tagli di ogni solido, dal grezzo (0) al più fine. La stella ne ha uno per carta giocata.
+  var SOLIDI = {
+    icosaedro: function () { // un dado da venti facce che si sfaccetta
+      var ico = icosaedro(), g2 = geodesica(ico, 2, .45);
+      return [ico, kis(ico, .22), g2, kis(g2, .18), kis(geodesica(ico, 3, .55), .14)];
+    },
+    anello: function () { // un anello che si arrotonda e alla fine prende una pietra
+      return [anello(6, 3), anello(8, 4), anello(12, 4), anello(16, 5), anello(18, 6, true)];
+    },
+    perla: function () { return [perla(1, 0), perla(2, .32), perla(3, .56), perla(4, .78), perla(6, .94)]; },
+    quarzo: function () { // un cristallo lungo, sdraiato: prende più lati, poi gli crescono accanto altri cristalli
+      var uno = adAnelli(6, 1.08, [[.5, .58], [.5, -.46]], -.98);
+      var a = cristallo(-.2, .9, .42), b = cristallo(.2, 3.4, .36), c = cristallo(-.5, 2.2, .3);
+      return [adAnelli(4, 1.0, [[.5, .5], [.5, -.4]], -.9), uno, unisci([uno, a]), unisci([uno, a, b]),
+        unisci([adAnelli(8, 1.1, [[.5, .6], [.5, -.46]], -.98), a, b, c])];
+    },
+    ottaedro: function () { // da ottaedro a gemma tagliata, con cintura e corona
+      return [
+        adAnelli(4, .95, [[1, 0]], -.95),
+        adAnelli(6, .95, [[1, 0]], -.95),
+        adAnelli(8, .95, [[1, .07], [1, -.07]], -.95),
+        adAnelli(8, .8, [[.5, .62], [1, .07], [1, -.07]], -.95),
+        adAnelli(12, .8, [[.5, .62], [.85, .36], [1, .07], [1, -.07], [.5, -.6]], -.95)
+      ];
+    },
+    stella: function () { return [.34, .62, .8, .96, 1.1, 1.24].map(stella); }
   };
   function gira(p, th, g) {
     var q = ruotaY(p, th);
@@ -527,35 +612,30 @@
   var gemme = [];
   function gemmaDi(c) { for (var i = 0; i < gemme.length; i++) if (gemme[i].card === c) return gemme[i]; return null; }
   function coloreCarta(c) { return GEMME[c.dataset.gemma].c; }
-  function carica(c) { // la mossa si accende mentre scrivi
-    var area = c.querySelector('textarea');
-    return area ? Math.min(1, area.value.trim().length / 140) : 0;
-  }
   // Colori delle carte con una risposta: diventano le punte della stella finale.
   function giocati() {
     return domande.filter(function (c) { return risposta(c); }).map(coloreCarta);
   }
-  // Stato della gemma: quali gruppi di facce sono accesi e di che colore.
-  function statoGemma(g) {
-    var c = g.card, col = coloreCarta(c);
-    if (c === fine) {
-      var gc = giocati();
-      return {acceso: function () { return gc.length > 0; }, colore: function (l) { return l >= 0 && gc.length ? gc[l % gc.length] : col; }, quanti: gc.length, di: 5};
-    }
-    var opz = c.querySelectorAll('.opt-row input'), su = [];
-    if (opz.length) {
-      Array.prototype.forEach.call(opz, function (i, k) { if (i.checked) su.push(k); });
-      return {acceso: function (l) { return su.indexOf(l % opz.length) >= 0; }, colore: function () { return col; }, quanti: su.length, di: opz.length};
-    }
-    var accesi = Math.ceil(8 * carica(c));
-    return {acceso: function (l) { return l % 8 < accesi; }, colore: function () { return col; }, quanti: accesi, di: 8};
+  // Quante scelte ha fatto la carta: opzioni toccate e campi scritti. Per la mossa conta quanto hai scritto.
+  function scelte(c) {
+    if (c === fine) return giocati().length;
+    var area = c.querySelector('textarea');
+    if (area) { var n = area.value.trim().length; return n === 0 ? 0 : n < 20 ? 1 : n < 50 ? 2 : n < 90 ? 3 : 4; }
+    var x = c.querySelectorAll('.opt-row input:checked').length;
+    Array.prototype.forEach.call(c.querySelectorAll('.pc-text input[type=text]'), function (i) { if (i.value.trim()) x++; });
+    return x;
+  }
+  function aggiorna(g) {
+    g.scelte = scelte(g.card);
+    g.n = Math.min(g.tagli.length - 1, g.scelte);
+    g.gc = g.card === fine ? giocati() : null;
   }
   function disegna(g, ora) {
-    var st = g.st, mesh = g.mesh;
+    var mesh = g.tagli[g.n], col = rgb(coloreCarta(g.card)), grezza = g.n === 0;
     var p = Math.min(1, Math.max(0, (ora - g.colpo) / 420)), s = g.s * (1 + .1 * Math.sin(Math.PI * p));
     var cy = g.cy + (riduci ? 0 : Math.sin(ora / 700 + g.th * .2) * 1.6);
     var P = mesh.V.map(function (v) { var q = gira(v, g.th, g); return [150 + q[0] * s, cy - q[1] * s, q[2]]; });
-    var out = [];
+    var bordo = 'stroke="rgba(10,10,12,' + (.5 - .07 * g.n).toFixed(2) + ')" stroke-width=".6"', out = [];
     mesh.F.forEach(function (f) {
       var nn = gira(f.n, g.th, g);
       if (nn[2] <= .01) return;
@@ -563,26 +643,20 @@
       var punti = f.v.map(function (j) { return P[j][0].toFixed(1) + ',' + P[j][1].toFixed(1); }).join(' ');
       var d = Math.max(0, nn[0] * LUCE[0] + nn[1] * LUCE[1] + nn[2] * LUCE[2]);
       var sp = Math.pow(Math.max(0, nn[0] * META[0] + nn[1] * META[1] + nn[2] * META[2]), 16);
-      var base = rgb(st.colore(f.l)), fill, bordo;
-      if (st.acceso(f.l)) {
-        fill = tono(base, Math.min(1.2, .34 + .7 * d + .3 * nn[2]), Math.min(.9, sp));
-        bordo = 'stroke="rgba(10,10,12,.5)" stroke-width=".6"';
-      } else { // fumé: la stessa gemma, spenta
-        fill = tono(base, .16 + .3 * d + .1 * nn[2], sp * .22);
-        bordo = 'stroke="rgba(' + base.join(',') + ',.38)" stroke-width=".7"';
-      }
+      var base = f.col ? rgb(f.col) : g.gc && g.gc.length && f.l >= 0 ? rgb(g.gc[f.l % g.gc.length]) : col;
+      var fill = grezza ? tono(base, .3 + .55 * d + .2 * nn[2], sp * .35) // grezza: opaca, ancora da tagliare
+        : tono(base, Math.min(1.2, .34 + .7 * d + .3 * nn[2]), Math.min(.9, sp));
       out.push([z, '<polygon points="' + punti + '" fill="' + fill + '" ' + bordo + ' stroke-linejoin="round"/>']);
     });
     out.sort(function (a, b) { return a[0] - b[0]; });
     g.corpo.innerHTML = out.map(function (o) { return o[1]; }).join('');
   }
-  // Alone e bagliore crescono con le facce accese.
+  // Alone e bagliore: spenti sulla gemma grezza, pieni dal primo taglio.
   function alone(g) {
-    var x = g.st.quanti / Math.max(1, g.st.di), luce = GEMME[g.card.dataset.gemma].luce;
+    var luce = GEMME[g.card.dataset.gemma].luce, r = rgb(luce).join(',');
     g.stop.forEach(function (s) { s.setAttribute('stop-color', luce); });
-    g.stop[0].setAttribute('stop-opacity', (.12 + .5 * Math.min(1, x * 1.6)).toFixed(2));
-    var r = rgb(luce).join(',');
-    g.corpo.style.filter = g.st.quanti ? 'drop-shadow(0 0 ' + (3 + 5 * Math.min(1, x * 1.6)).toFixed(1) + 'px rgba(' + r + ',.6))' : 'none';
+    g.stop[0].setAttribute('stop-opacity', g.n ? (.44 + .04 * g.n).toFixed(2) : '.16');
+    g.corpo.style.filter = g.n ? 'drop-shadow(0 0 ' + (4 + g.n) + 'px rgba(' + r + ',.55))' : 'none';
   }
   function scintille(g, colore) {
     if (riduci) return;
@@ -602,26 +676,28 @@
   carte.forEach(function (c, i) {
     var svg = c.querySelector('svg.arte'), gm = GEMME[c.dataset.gemma]; if (!svg || !gm) return;
     c.style.setProperty('--c', gm.c);
-    var g = {card: c, mesh: SOLIDI[gm.solido](), sdraiato: gm.solido === 'quarzo', anello: gm.solido === 'anello', th: i * 1.3, spinta: 0, colpo: -1e9};
-    // misura: il solido riempie l'altezza dell'illustrazione a qualunque rotazione
+    var g = {card: c, tagli: SOLIDI[gm.solido](), sdraiato: gm.solido === 'quarzo', anello: gm.solido === 'anello', th: i * 1.3, spinta: 0, colpo: -1e9};
+    // misura: ogni taglio riempie l'altezza dell'illustrazione a qualunque rotazione, sempre alla stessa scala
     var alto = -9, basso = 9, largo = 0;
-    for (var a = 0; a < 24; a++) g.mesh.V.forEach(function (v) { var q = gira(v, a * Math.PI / 12, g); alto = Math.max(alto, q[1]); basso = Math.min(basso, q[1]); largo = Math.max(largo, Math.abs(q[0])); });
+    g.tagli.forEach(function (m) {
+      for (var a = 0; a < 24; a++) m.V.forEach(function (v) { var q = gira(v, a * Math.PI / 12, g); alto = Math.max(alto, q[1]); basso = Math.min(basso, q[1]); largo = Math.max(largo, Math.abs(q[0])); });
+    });
     g.s = Math.min(76 / (alto - basso), 120 / largo); g.cy = 48 + (alto + basso) / 2 * g.s;
     svg.innerHTML = '<defs><radialGradient id="alone-' + i + '"><stop offset="0"/><stop offset="1" stop-opacity="0"/></radialGradient></defs>' + STELLE +
       '<ellipse cx="150" cy="' + (g.cy - basso * g.s + 3).toFixed(1) + '" rx="' + (g.s * 2.2).toFixed(1) + '" ry="9" fill="url(#alone-' + i + ')"/><g></g><g></g>';
     var gs = svg.querySelectorAll('g');
     g.corpo = gs[1]; g.scintille = gs[2]; g.stop = Array.prototype.slice.call(svg.querySelectorAll('stop'));
-    g.st = statoGemma(g);
+    aggiorna(g);
     gemme.push(g);
   });
-  // Una scelta in più fa girare la gemma più forte, la fa pulsare e lancia scintille del suo colore.
+  // Una scelta in più taglia la gemma più fine, la fa girare più forte, pulsare e lancia scintille del suo colore.
   function sceltaCambiata(c) {
     var g = gemmaDi(c); if (!g) return;
-    var prima = g.st.quanti, ora = performance.now();
-    g.st = statoGemma(g);
-    if (g.st.quanti > prima) { g.colpo = ora; g.spinta = 6; scintille(g, GEMME[c.dataset.gemma].luce); }
+    var prima = g.scelte, ora = performance.now();
+    aggiorna(g);
+    if (g.scelte > prima) { g.colpo = ora; g.spinta = 6; scintille(g, GEMME[c.dataset.gemma].luce); }
     alone(g); disegna(g, ora);
-    var gf = gemmaDi(fine); if (gf) { gf.st = statoGemma(gf); alone(gf); disegna(gf, ora); }
+    var gf = gemmaDi(fine); if (gf && gf !== g) { aggiorna(gf); alone(gf); disegna(gf, ora); }
   }
   var ultimoGiro = performance.now();
   function giro(ora) {
