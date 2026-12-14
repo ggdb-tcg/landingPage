@@ -186,7 +186,17 @@
   .carta textarea{min-height:5rem}
   .carta .pc-flavor{padding-top:.375rem;font-size:.75rem}
 }
+/* Durante l'invio: una rotella al centro dello schermo, così nessuno chiude la pagina pensando che sia ferma. */
+.attesa{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:1.5rem;background:rgba(15,16,18,.78)}
+.attesa[hidden]{display:none}
+.attesa-box{display:flex;flex-direction:column;align-items:center;gap:.5rem;max-width:20rem;padding:1.75rem 2rem;background:var(--surface);border:1px solid rgba(255,255,255,.12);border-radius:12px;text-align:center}
+.attesa-box p{margin:0}
+.attesa-titolo{font-weight:700;font-size:1.0625rem;color:var(--text)}
+.attesa-sotto{font-size:.9375rem;color:var(--muted)}
+.rotella{width:2.75rem;height:2.75rem;margin-bottom:.5rem;border-radius:50%;border:3px solid rgba(197,242,58,.18);border-top-color:var(--accent);animation:rotella .8s linear infinite}
+@keyframes rotella{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){
+  .rotella{animation-duration:2.4s}
   .carta,.carta-in,.gioca{transition:none !important}
   .carta .opt-btn input:checked+span,.carta .opt-btn.via,.scintilla,.luce.foil{animation:none}
   .abilita li{transition:none}
@@ -372,6 +382,11 @@
 </div>
 </main>
 
+<div class="attesa" id="attesa" role="status" aria-live="polite" hidden>
+<div class="attesa-box"><span class="rotella" aria-hidden="true"></span>
+<p class="attesa-titolo">Stiamo inviando le risposte</p>
+<p class="attesa-sotto">Tieni aperta la pagina, ci vuole qualche secondo.</p></div>
+</div>
 <script>
 (function () {
   var tavolo = document.getElementById('tavolo'), form = document.getElementById('f');
@@ -1023,9 +1038,11 @@
     if (primo) { if (primo.focus) primo.focus(); return; }
     if (inviando || form.querySelector('[name="botcheck"]').checked) return;
     inviando = true; bottone.disabled = true; bottone.textContent = 'Invio in corso…';
+    mostra('attesa', true); window.addEventListener('beforeunload', trattieni);
     var dati = raccogli();
     invia(dati).then(function (esito) {
       inviando = false; bottone.disabled = false;
+      mostra('attesa', false); window.removeEventListener('beforeunload', trattieni);
       if (esito.ok) {
         spedito = true;
         mostra('invio', false); mostra('grazie', true);
@@ -1034,9 +1051,13 @@
         if (gf) { gf.colpo = performance.now(); gf.spinta = 9; giocati().concat([GEMME.oro.luce]).forEach(function (x, i) { setTimeout(function () { scintille(gf, x); }, i * 90); }); }
         disponi();
         fine.querySelector('.pcard-name').focus({preventScroll: true});
+        fine.scrollIntoView({block: 'center', behavior: riduci ? 'auto' : 'smooth'});
       } else { aggiornaBottone(); alternativa(dati, esito.mail); }
     });
   });
+
+  // Chi prova a chiudere la pagina mentre l'invio è in corso riceve l'avviso del browser.
+  function trattieni(e) { e.preventDefault(); e.returnValue = ''; }
 
   // Se il servizio non risponde, le risposte partono su WhatsApp con un tocco.
   function alternativa(dati, mailPartita) {
