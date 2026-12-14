@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Il Covo del Nerd, da dove partire – GGDB</title>
+<meta name="description" content="Le domande per Il Covo del Nerd, carta per carta.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231b1c1e'/%3E%3Cpath d='M9 6l7 9v11l-7-9z' fill='%23c5f23a'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="carte.css">
+
+</head>
+<body style="display:flex;flex-direction:column">
+<header class="page-head"><div class="nav-in"><a class="brand" href="../" aria-label="GGDB – vai alla pagina principale"><svg class="logo" role="img" aria-label="GGDB" width="105" height="26" viewBox="0 -2 404 104"><g class="g"><path d="M86 11 H30 A19 19 0 0 0 11 30 V70 A19 19 0 0 0 30 89 H60 A19 19 0 0 0 79 70 V52 H50"></path><path d="M186 11 H130 A19 19 0 0 0 111 30 V70 A19 19 0 0 0 130 89 H160 A19 19 0 0 0 179 70 V52 H150"></path><path stroke-linejoin="miter" d="M211 11 V89 H260 A19 19 0 0 0 279 70 V30 A19 19 0 0 0 260 11 Z"></path></g><path class="d" d="M300 0 H365.5 A30.5 30.5 0 0 1 389 50 A30.5 30.5 0 0 1 365.5 100 H300 V44 L322 72 V78 H365.5 A8.5 8.5 0 0 0 365.5 61 H328 V39 H365.5 A8.5 8.5 0 0 0 365.5 22 H317 Z"></path><path class="m" d="M300 7 L322 35 V64 L300 36 Z"></path></svg></a></div></header>
+
+<main class="grow">
+<div class="gioco">
+
+<div class="intro">
+<h1 id="titolo">Da dove partire</h1>
+<p class="lead">Cinque carte, due minuti dal telefono. Le risposte ci dicono da cosa cominciare quando ci sentiamo.</p>
+</div>
+
+<noscript><p class="senza-js">Questa pagina ha bisogno di JavaScript. Se preferite, scriveteci su <a href="https://wa.me/393336397137">WhatsApp</a>.</p></noscript>
+
+<form id="f" novalidate data-modulo="covo-del-nerd">
+<input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+<div class="tavolo" id="tavolo">
+
+<div class="zona-mazzo"><div class="slot-mazzo" id="slot-mazzo"></div><p class="zona-nome"><span id="n-mazzo">0</span> nel mazzo</p></div>
+
+<div class="zona-cimitero"><button type="button" class="slot-cimitero" id="cimitero" disabled aria-label="Cimitero vuoto"><svg viewBox="0 0 24 30" aria-hidden="true"><path d="M4 28V11a8 8 0 0 1 16 0v17zM2 28h20M12 9v8M9 12h6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><p class="zona-nome"><span id="n-cimitero">0</span> al cimitero</p></div>
+
+<div class="zona-attiva">
+<div class="slot-attiva" id="slot-attiva"></div>
+<div class="azioni">
+<div class="bottoni">
+<button type="submit" class="gioca" id="gioca">Gioca la carta</button>
+<button type="button" class="gioca scarta" id="scarta" hidden>Scarta</button>
+</div>
+<p class="suggerimento" id="stato" aria-live="polite"></p>
+</div>
+</div>
+
+<div class="zona-giocate">
+<ol class="giocate" id="giocate">
+<li data-k="banco"><button type="button" class="riprendi" disabled><span class="impronta"></span><span class="r-testo"><span class="r-nome">Dal banco all&#x27;online</span><span class="r-risp"></span></span></button></li>
+<li data-k="scansione"><button type="button" class="riprendi" disabled><span class="impronta"></span><span class="r-testo"><span class="r-nome">Scansione delle carte</span><span class="r-risp"></span></span></button></li>
+<li data-k="magazzino"><button type="button" class="riprendi" disabled><span class="impronta"></span><span class="r-testo"><span class="r-nome">Magazzino dei negozi</span><span class="r-risp"></span></span></button></li>
+<li data-k="vendite"><button type="button" class="riprendi" disabled><span class="impronta"></span><span class="r-testo"><span class="r-nome">Cosa vendete</span><span class="r-risp"></span></span></button></li>
+<li data-k="mossa"><button type="button" class="riprendi" disabled><span class="impronta"></span><span class="r-testo"><span class="r-nome">La prima mossa</span><span class="r-risp"></span></span></button></li>
+</ol>
+<p class="zona-nome">In gioco</p>
+</div>
+
+<!-- Le carte. data-campo è il nome della risposta nella mail e nel CRM. -->
+<div class="carta carta-fitta coperta" data-k="banco" data-gemma="rubino" data-campo="Dal banco all&#x27;online" data-base><div class="carta-in">
+<div class="pcard-front"><fieldset aria-labelledby="q-1">
+<div class="pc-head"><h2 class="pcard-name" tabindex="-1">Dal banco all&#x27;online</h2><span class="pc-cost" aria-hidden="true"></span></div>
+<div class="pc-art" aria-hidden="true"><svg class="arte" viewBox="0 0 300 100" preserveAspectRatio="xMidYMid meet"></svg></div>
+<p class="pc-type"><span>Base</span><svg class="pc-set" aria-hidden="true" viewBox="296 3 30 65"><path d="M300 7 L322 35 V64 L300 36 Z"></path></svg></p>
+<div class="pc-text">
+<p class="pc-desc">La strada di una collezione comprata in negozio.</p>
+<p class="opt-label" id="q-1">Come arriva online?</p>
+<div class="opt-row" data-label="Come arriva online">
+<label class="opt-btn"><input type="radio" name="strada" value="Da Foggia"><span>Da Foggia</span></label>
+<label class="opt-btn"><input type="radio" name="strada" value="Da ogni negozio"><span>Da ogni negozio</span></label>
+<label class="opt-btn"><input type="radio" name="strada" value="In parte"><span>In parte</span></label>
+<label class="opt-btn"><input type="radio" name="strada" value="Non va online"><span>Non va online</span></label>
+</div>
+<p class="opt-label">Come caricate le carte oggi?</p>
+<div class="opt-row" data-label="Come caricate">
+<label class="opt-btn"><input type="checkbox" value="A mano"><span>A mano</span></label>
+<label class="opt-btn"><input type="checkbox" value="PowerTools"><span>PowerTools</span></label>
+<label class="opt-btn"><input type="checkbox" value="Gestionale"><span>Gestionale</span></label>
+<label class="opt-btn"><input type="checkbox" value="Altro"><span>Altro</span></label>
+</div>
+</div>
+<p class="pc-foot"><span aria-hidden="true">GGDB</span><span class="pc-n"></span></p>
+</fieldset></div>
+<div class="pcard-back" aria-hidden="true"></div>
+</div></div>
+
+<div class="carta carta-fitta coperta" data-k="scansione" data-gemma="zaffiro" data-campo="Scansione" data-vuota="Salta"><div class="carta-in">
+<div class="pcard-front"><fieldset aria-labelledby="q-2">
+<div class="pc-head"><h2 class="pcard-name" tabindex="-1">Scansione delle carte</h2><span class="pc-cost" aria-hidden="true"></span></div>
+<div class="pc-art" aria-hidden="true"><svg class="arte" viewBox="0 0 300 100" preserveAspectRatio="xMidYMid meet"></svg></div>
+<p class="pc-type"><span>Pezzo</span><svg class="pc-set" aria-hidden="true" viewBox="296 3 30 65"><path d="M300 7 L322 35 V64 L300 36 Z"></path></svg></p>
+<div class="pc-text">
+<p class="pc-desc">Riconosce le carte e le carica online senza digitarle a mano.</p>
+<p class="opt-label" id="q-2">Vi serve?</p>
+<div class="opt-row" data-label="Serve">
+<label class="opt-btn"><input type="radio" name="serve-scansione" value="Sì, subito"><span>Sì, subito</span></label>
+<label class="opt-btn"><input type="radio" name="serve-scansione" value="Più avanti"><span>Più avanti</span></label>
+<label class="opt-btn"><input type="radio" name="serve-scansione" value="No"><span>No</span></label>
+</div>
+<p class="opt-label">Quante carte caricate in una settimana?</p>
+<div class="opt-row" data-label="Carte a settimana">
+<label class="opt-btn"><input type="radio" name="carte" value="Meno di 200"><span>Meno di 200</span></label>
+<label class="opt-btn"><input type="radio" name="carte" value="200-1.000"><span>200-1.000</span></label>
+<label class="opt-btn"><input type="radio" name="carte" value="1.000-5.000"><span>1.000-5.000</span></label>
+<label class="opt-btn"><input type="radio" name="carte" value="Più di 5.000"><span>Più di 5.000</span></label>
+</div>
+</div>
+<p class="pc-foot"><span aria-hidden="true">GGDB</span><span class="pc-n"></span></p>
+</fieldset></div>
+<div class="pcard-back" aria-hidden="true"></div>
+</div></div>
+
+<div class="carta carta-fitta coperta" data-k="magazzino" data-gemma="perla" data-campo="Magazzino" data-vuota="Salta"><div class="carta-in">
+<div class="pcard-front"><fieldset aria-labelledby="q-3">
+<div class="pc-head"><h2 class="pcard-name" tabindex="-1">Magazzino dei negozi</h2><span class="pc-cost" aria-hidden="true"></span></div>
+<div class="pc-art" aria-hidden="true"><svg class="arte" viewBox="0 0 300 100" preserveAspectRatio="xMidYMid meet"></svg></div>
+<p class="pc-type"><span>Pezzo</span><svg class="pc-set" aria-hidden="true" viewBox="296 3 30 65"><path d="M300 7 L322 35 V64 L300 36 Z"></path></svg></p>
+<div class="pc-text">
+<p class="pc-desc">Cosa c&#x27;è in ogni negozio, visibile dagli altri e online.</p>
+<p class="opt-label" id="q-3">Vi serve?</p>
+<div class="opt-row" data-label="Serve">
+<label class="opt-btn"><input type="radio" name="serve-magazzino" value="Sì, subito"><span>Sì, subito</span></label>
+<label class="opt-btn"><input type="radio" name="serve-magazzino" value="Più avanti"><span>Più avanti</span></label>
+<label class="opt-btn"><input type="radio" name="serve-magazzino" value="No"><span>No</span></label>
+</div>
+<p class="opt-label">Oggi come sapete cosa c&#x27;è negli altri negozi?</p>
+<div class="opt-row" data-label="Cosa usate oggi">
+<label class="opt-btn"><input type="radio" name="oggi" value="Un gestionale"><span>Un gestionale</span></label>
+<label class="opt-btn"><input type="radio" name="oggi" value="Un file condiviso"><span>Un file condiviso</span></label>
+<label class="opt-btn"><input type="radio" name="oggi" value="Ci sentiamo"><span>Ci sentiamo</span></label>
+<label class="opt-btn"><input type="radio" name="oggi" value="Non lo sappiamo"><span>Non lo sappiamo</span></label>
+</div>
+</div>
+<p class="pc-foot"><span aria-hidden="true">GGDB</span><span class="pc-n"></span></p>
+</fieldset></div>
+<div class="pcard-back" aria-hidden="true"></div>
+</div></div>
+
+<div class="carta carta-fitta coperta" data-k="vendite" data-gemma="giaietto" data-campo="Cosa vendete" data-vuota="Salta"><div class="carta-in">
+<div class="pcard-front"><fieldset aria-labelledby="q-4">
+<div class="pc-head"><h2 class="pcard-name" tabindex="-1">Cosa vendete</h2><span class="pc-cost" aria-hidden="true"></span></div>
+<div class="pc-art" aria-hidden="true"><svg class="arte" viewBox="0 0 300 100" preserveAspectRatio="xMidYMid meet"></svg></div>
+<p class="pc-type"><span>Il vostro lavoro</span><svg class="pc-set" aria-hidden="true" viewBox="296 3 30 65"><path d="M300 7 L322 35 V64 L300 36 Z"></path></svg></p>
+<div class="pc-text">
+<p class="pc-desc">Per partire da quello che per voi pesa di più.</p>
+<p class="opt-label" id="q-4">Dove sta il grosso del lavoro?</p>
+<div class="opt-row" data-label="Il grosso del lavoro">
+<label class="opt-btn"><input type="checkbox" value="Sigillato"><span>Sigillato</span></label>
+<label class="opt-btn"><input type="checkbox" value="Collectibles"><span>Collectibles</span></label>
+<label class="opt-btn"><input type="checkbox" value="Carte singole"><span>Carte singole</span></label>
+</div>
+<p class="opt-label">Dove vendete?</p>
+<div class="opt-row" data-label="Canali">
+<label class="opt-btn"><input type="checkbox" value="In negozio"><span>In negozio</span></label>
+<label class="opt-btn"><input type="checkbox" value="Sito"><span>Sito</span></label>
+<label class="opt-btn"><input type="checkbox" value="Cardmarket"><span>Cardmarket</span></label>
+<label class="opt-btn"><input type="checkbox" value="CardTrader"><span>CardTrader</span></label>
+<label class="opt-btn"><input type="checkbox" value="Fiere"><span>Fiere</span></label>
+</div>
+</div>
+<p class="pc-foot"><span aria-hidden="true">GGDB</span><span class="pc-n"></span></p>
+</fieldset></div>
+<div class="pcard-back" aria-hidden="true"></div>
+</div></div>
+
+<div class="carta coperta" data-k="mossa" data-gemma="smeraldo" data-campo="Prima cosa da non fare più a mano" data-vuota="Salta"><div class="carta-in">
+<div class="pcard-front"><fieldset aria-labelledby="q-5">
+<div class="pc-head"><h2 class="pcard-name" tabindex="-1">La prima mossa</h2><span class="pc-cost" aria-hidden="true"></span></div>
+<div class="pc-art" aria-hidden="true"><svg class="arte" viewBox="0 0 300 100" preserveAspectRatio="xMidYMid meet"></svg></div>
+<p class="pc-type"><span>Obiettivo</span><svg class="pc-set" aria-hidden="true" viewBox="296 3 30 65"><path d="M300 7 L322 35 V64 L300 36 Z"></path></svg></p>
+<div class="pc-text">
+<label class="pc-rule" for="f-mossa" id="q-5">Se domani poteste smettere di fare a mano una cosa, quale sarebbe?</label>
+<textarea id="f-mossa" rows="4" maxlength="800"></textarea>
+<p class="pc-flavor">Anche due righe vanno bene.</p>
+</div>
+<p class="pc-foot"><span aria-hidden="true">GGDB</span><span class="pc-n"></span></p>
+</fieldset></div>
+<div class="pcard-back" aria-hidden="true"></div>
+</div></div>
+
+<div class="carta carta-fine coperta" data-k="fine" data-gemma="oro"><div class="carta-in">
+<div class="pcard-front">
+<div class="pc-head"><h2 class="pcard-name" tabindex="-1">Fine turno</h2><span class="pc-cost" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M2.5 7.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+<div class="pc-art" aria-hidden="true"><svg class="arte" viewBox="0 0 300 100" preserveAspectRatio="xMidYMid meet"></svg></div>
+<p class="pc-type"><span>Invio</span><svg class="pc-set" aria-hidden="true" viewBox="296 3 30 65"><path d="M300 7 L322 35 V64 L300 36 Z"></path></svg></p>
+<div class="pc-text" id="invio">
+<p class="pc-desc">Mandateci le risposte: le leggiamo prima di sentirci.</p>
+<div class="field"><label class="pc-rule" for="f-nome">Il tuo nome</label><input id="f-nome" type="text" autocomplete="name" maxlength="60" placeholder="Facoltativo"></div>
+<p class="err" id="err-nome" hidden>Scrivi il tuo nome per inviare.</p>
+<div class="consent">
+<input id="f-privacy" type="checkbox">
+<label for="f-privacy">Ho letto l'<a href="../privacy.html" target="_blank">informativa privacy</a>.</label>
+</div>
+<p class="err" id="err-privacy" hidden>Spunta la casella per inviare.</p>
+<p class="err" id="err-vuoto" hidden>Gioca almeno una carta prima di inviare.</p>
+</div>
+<div class="pc-text grazie" id="grazie" hidden>
+<h2>Risposte arrivate</h2>
+<p>Grazie. Le leggiamo e vi scriviamo.</p>
+<p class="pc-flavor"><a href="../">Vai alla pagina di GGDB</a></p>
+</div>
+<p class="pc-foot"><span aria-hidden="true">GGDB</span><span>fine</span></p>
+</div>
+<div class="pcard-back" aria-hidden="true"></div>
+</div></div>
+
+</div>
+</form>
+
+</div>
+</main>
+
+<div class="attesa" id="attesa" role="status" aria-live="polite" hidden>
+<div class="attesa-box"><span class="rotella" aria-hidden="true"></span>
+<p class="attesa-titolo">Stiamo inviando le risposte</p>
+<p class="attesa-sotto">Tieni aperta la pagina, ci vuole qualche secondo.</p></div>
+</div>
+<script src="motore.js"></script>
+
+</body>
+</html>

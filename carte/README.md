@@ -8,6 +8,7 @@ Le risposte di un cliente non si mescolano con quelle di un altro: il server del
 1. Copia `urugames.html` in `<nome>.html` (minuscole, cifre e trattini).
 2. Sul `<form id="f">` cambia `data-modulo="<nome>"`. Se non servono livelli d'analisi, togli `data-analisi`.
 3. Riscrivi le carte dentro `#tavolo` e, per ognuna, il suo `<li data-k>` in `#giocate` (stesso `data-k`). L'ultima carta è sempre l'invio.
+   - Ogni carta domanda ha una riga `.pc-desc` (o `.pc-rule`): senza, "Gioca la carta" va in errore. Un campo libero è una `<textarea>`.
    - Carta domanda: le scelte in `.opt-row` (`data-label` = nome del gruppo nella risposta). Senza scelte si scarta; `data-vuota` cambia il testo del pulsante.
    - Carta modulo: `data-modulo data-min data-max` (euro, IVA esclusa) e uno `<span class="prezzo">` nel tipo; `data-base` se non si può scartare.
    - `data-campo` è il nome della risposta nel CRM e nella mail: al massimo 20 per form, fino a 60 caratteri.

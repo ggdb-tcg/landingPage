@@ -479,7 +479,8 @@
 
   // Le scelte toccate sulla carta, gruppo per gruppo ("Giochi: Magic, Pokémon. ...").
   function sceltaTesto(c) {
-    return Array.prototype.map.call(c.querySelectorAll('.opt-row'), function (row) {
+    var area = c.querySelector('textarea');
+    var scelte = Array.prototype.map.call(c.querySelectorAll('.opt-row'), function (row) {
       var v = Array.prototype.map.call(row.querySelectorAll('input:checked'), function (i) { return i.value; });
       var testo = v.length ? (row.dataset.label ? row.dataset.label + ': ' : '') + v.join(', ') : '';
       // Per le regole contano anche quelle non toccate: sono da discutere.
@@ -488,7 +489,10 @@
         if (altri.length) testo += '. ' + row.dataset.altri + ': ' + altri.join(', ');
       }
       return testo;
-    }).filter(Boolean).join('. ');
+    });
+    // Il testo libero è una risposta come le scelte.
+    if (area) scelte.push(area.value.trim());
+    return scelte.filter(Boolean).join('. ');
   }
   // Le carte modulo dicono se sono nel progetto; le altre sono le scelte fatte.
   function risposta(c) {
