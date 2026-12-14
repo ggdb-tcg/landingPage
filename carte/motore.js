@@ -5,7 +5,8 @@
  *   data-modulo   nome del form, va al CRM (POST /api/lead) e nell'oggetto della mail: es. "urugames"
  *   data-analisi  facoltativo, livelli dell'analisi "nome carte prezzo, ...": es. "mirata 2 500, estesa 4 1000"
  * Carte domanda: le scelte (.opt-row, con data-label per il nome del gruppo) o un textarea; senza scelte si scartano
- * (con data-vuota il pulsante dice quel testo, es. "Salta"); data-base = si gioca sempre, anche senza scelte.
+ * (con data-vuota il pulsante dice quel testo, es. "Salta"); data-base = si gioca sempre, anche senza scelte;
+ * data-base con data-vuota = giocarla senza scelte vuol dire quel testo, es. "Nessun problema".
  * Carte modulo (data-modulo, data-min, data-max in euro IVA esclusa): pezzi del progetto con prezzo, si giocano o si
  * scartano; data-base = sempre nel progetto. Se ci sono, la pagina può avere #forbice (#tot, #f-min, #f-max, #f-sel)
  * e nella carta finale #riepilogo e #analisi. Senza carte modulo il form raccoglie solo le risposte.
@@ -497,7 +498,7 @@
   // Le carte modulo dicono se sono nel progetto; le altre sono le scelte fatte.
   function risposta(c) {
     var s = sceltaTesto(c);
-    if (!modulo(c)) return s || (cimitero.indexOf(c.dataset.k) >= 0 && c.dataset.vuota ? c.dataset.vuota : giocata[c.dataset.k] ? 'Giocata senza scelte' : '');
+    if (!modulo(c)) return s || (cimitero.indexOf(c.dataset.k) >= 0 && c.dataset.vuota ? c.dataset.vuota : giocata[c.dataset.k] ? c.dataset.vuota || 'Giocata senza scelte' : '');
     var k = c.dataset.k;
     var stato = giocata[k] ? 'Nel progetto (' + prezzoDi(c) + ')' : cimitero.indexOf(k) >= 0 ? 'Scartata' : '';
     return stato && s ? stato + '. ' + s : stato || (s ? 'Non giocata. ' + s : '');
@@ -505,7 +506,7 @@
   // Il testo sotto la carta nella zona "In gioco".
   function sottotitolo(c) {
     if (modulo(c)) return prezzoDi(c);
-    return Array.prototype.map.call(c.querySelectorAll('.opt-row input:checked'), function (i) { return i.value; }).join(', ');
+    return Array.prototype.map.call(c.querySelectorAll('.opt-row input:checked'), function (i) { return i.value; }).join(', ') || (c.hasAttribute('data-base') && c.dataset.vuota) || '';
   }
 
   function rel(el) {
@@ -564,7 +565,8 @@
     bScarta.hidden = !(modulo(attiva) && !attiva.hasAttribute('data-base'));
     if (attiva === fine) { bottone.textContent = moduli.length ? 'Invia il progetto' : 'Invia le risposte'; bottone.classList.remove('scarta'); return; }
     var piena = modulo(attiva) || attiva.hasAttribute('data-base') || !!sceltaTesto(attiva);
-    bottone.textContent = piena ? 'Gioca la carta' : attiva.dataset.vuota || 'Scarta';
+    var vuota = !modulo(attiva) && !sceltaTesto(attiva) && attiva.dataset.vuota;
+    bottone.textContent = vuota || (piena ? 'Gioca la carta' : 'Scarta');
     bottone.classList.toggle('scarta', !piena);
   }
 
