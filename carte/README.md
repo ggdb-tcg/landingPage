@@ -13,6 +13,7 @@ Le risposte di un cliente non si mescolano con quelle di un altro: il server del
    - Carta modulo: `data-modulo data-min data-max` (euro, IVA esclusa) e uno `<span class="prezzo">` nel tipo; `data-base` se non si può scartare.
    - `data-campo` è il nome della risposta nel CRM e nella mail: al massimo 20 per form, fino a 60 caratteri.
 4. Se il form non ha prezzi, togli `#forbice` dall'introduzione e `#riepilogo`/`#analisi` dalla carta finale.
+5. Con il token il campo nome è nascosto, perché sappiamo già chi è. Se del lead conosciamo solo il negozio e non la persona che risponde, metti `data-chiedi-nome` sul `<form id="f">`: il campo resta visibile e facoltativo.
 
 Il server non va toccato: accetta qualunque nome di form (vedi `docs/server.md` del repository ggdb-crm).
 

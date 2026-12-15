@@ -4,6 +4,7 @@
  * e sul <form id="f">:
  *   data-modulo   nome del form, va al CRM (POST /api/lead) e nell'oggetto della mail: es. "urugames"
  *   data-analisi  facoltativo, livelli dell'analisi "nome carte prezzo, ...": es. "mirata 2 500, estesa 4 1000"
+ *   data-chiedi-nome  facoltativo: il campo nome resta visibile (facoltativo) anche con il token
  * Carte domanda: le scelte (.opt-row, con data-label per il nome del gruppo) o un textarea; senza scelte si scartano
  * (con data-vuota il pulsante dice quel testo, es. "Salta"); data-base = si gioca sempre, anche senza scelte;
  * data-base con data-vuota = giocarla senza scelte vuol dire quel testo, es. "Nessun problema".
@@ -23,8 +24,9 @@
   var param = new URLSearchParams(location.search);
   var t = (param.get('t') || '').replace(/[^A-Za-z0-9_-]/g, '').slice(0, 32);
   // Senza token non sappiamo di chi sono le risposte: il nome diventa obbligatorio.
-  // Con il token sappiamo già chi è: il nome non serve.
-  if (t) nome.closest('.field').hidden = true;
+  // Con il token sappiamo già chi è: il nome non serve, salvo data-chiedi-nome (non sappiamo come si chiama
+  // chi risponde): allora resta facoltativo.
+  if (t && !form.hasAttribute('data-chiedi-nome')) nome.closest('.field').hidden = true;
   if (!t) {
     nome.required = true; nome.placeholder = 'Obbligatorio';
     nome.setAttribute('aria-describedby', 'err-nome');
