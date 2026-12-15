@@ -19,12 +19,12 @@
 
 <div class="intro">
 <h1 id="titolo">Stand, live e online</h1>
-<p class="lead">Cinque carte, due minuti dal telefono. Le risposte ci dicono da cosa cominciare quando ci sentiamo.</p>
+<p class="lead">Tre carte, un minuto dal telefono. Le risposte ci dicono da cosa cominciare quando ci sentiamo.</p>
 </div>
 
 <noscript><p class="senza-js">Questa pagina ha bisogno di JavaScript. Se preferite, scriveteci su <a href="https://wa.me/393336397137">WhatsApp</a>.</p></noscript>
 
-<form id="f" novalidate data-modulo="last-will">
+<form id="f" novalidate data-modulo="last-will" data-chiedi-nome>
 <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
 
 <div class="tavolo" id="tavolo">
@@ -48,9 +48,7 @@
 <ol class="giocate" id="giocate">
 <li data-k="canali"><button type="button" class="riprendi" disabled><span class="impronta"></span><span class="r-testo"><span class="r-nome">Dove vendete</span><span class="r-risp"></span></span></button></li>
 <li data-k="inventario"><button type="button" class="riprendi" disabled><span class="impronta"></span><span class="r-testo"><span class="r-nome">Un solo inventario</span><span class="r-risp"></span></span></button></li>
-<li data-k="viaggio"><button type="button" class="riprendi" disabled><span class="impronta"></span><span class="r-testo"><span class="r-nome">Merce in viaggio</span><span class="r-risp"></span></span></button></li>
 <li data-k="mossa"><button type="button" class="riprendi" disabled><span class="impronta"></span><span class="r-testo"><span class="r-nome">La vostra idea</span><span class="r-risp"></span></span></button></li>
-<li data-k="call"><button type="button" class="riprendi" disabled><span class="impronta"></span><span class="r-testo"><span class="r-nome">La call</span><span class="r-risp"></span></span></button></li>
 </ol>
 <p class="zona-nome">In gioco</p>
 </div>
@@ -76,6 +74,8 @@
 <label class="opt-btn"><input type="checkbox" value="Pokémon"><span>Pokémon</span></label>
 <label class="opt-btn"><input type="checkbox" value="Yu-Gi-Oh!"><span>Yu-Gi-Oh!</span></label>
 <label class="opt-btn"><input type="checkbox" value="Magic"><span>Magic</span></label>
+<label class="opt-btn"><input type="checkbox" value="One Piece"><span>One Piece</span></label>
+<label class="opt-btn"><input type="checkbox" value="Altro"><span>Altro</span></label>
 </div>
 </div>
 <p class="pc-foot"><span aria-hidden="true">GGDB</span><span class="pc-n"></span></p>
@@ -109,60 +109,15 @@
 <div class="pcard-back" aria-hidden="true"></div>
 </div></div>
 
-<div class="carta carta-fitta coperta" data-k="viaggio" data-gemma="perla" data-campo="Merce in viaggio" data-vuota="Salta"><div class="carta-in">
-<div class="pcard-front"><fieldset aria-labelledby="q-3">
-<div class="pc-head"><h2 class="pcard-name" tabindex="-1">Merce in viaggio</h2><span class="pc-cost" aria-hidden="true"></span></div>
-<div class="pc-art" aria-hidden="true"><svg class="arte" viewBox="0 0 300 100" preserveAspectRatio="xMidYMid meet"></svg></div>
-<p class="pc-type"><span>Pezzo</span><svg class="pc-set" aria-hidden="true" viewBox="296 3 30 65"><path d="M300 7 L322 35 V64 L300 36 Z"></path></svg></p>
-<div class="pc-text">
-<p class="pc-desc">Cosa è partito per un evento, cosa è tornato e cosa è ancora in spedizione.</p>
-<p class="opt-label" id="q-3">Vi serve?</p>
-<div class="opt-row" data-label="Serve">
-<label class="opt-btn"><input type="radio" name="serve-viaggio" value="Sì, subito"><span>Sì, subito</span></label>
-<label class="opt-btn"><input type="radio" name="serve-viaggio" value="Più avanti"><span>Più avanti</span></label>
-<label class="opt-btn"><input type="radio" name="serve-viaggio" value="No"><span>No</span></label>
-</div>
-<p class="opt-label">Quante fiere fate in un anno?</p>
-<div class="opt-row" data-label="Fiere in un anno">
-<label class="opt-btn"><input type="radio" name="fiere" value="1-3"><span>1-3</span></label>
-<label class="opt-btn"><input type="radio" name="fiere" value="4-8"><span>4-8</span></label>
-<label class="opt-btn"><input type="radio" name="fiere" value="9-15"><span>9-15</span></label>
-<label class="opt-btn"><input type="radio" name="fiere" value="Più di 15"><span>Più di 15</span></label>
-</div>
-</div>
-<p class="pc-foot"><span aria-hidden="true">GGDB</span><span class="pc-n"></span></p>
-</fieldset></div>
-<div class="pcard-back" aria-hidden="true"></div>
-</div></div>
-
 <div class="carta coperta" data-k="mossa" data-gemma="smeraldo" data-campo="Cosa vi immaginate" data-vuota="Salta"><div class="carta-in">
-<div class="pcard-front"><fieldset aria-labelledby="q-4">
+<div class="pcard-front"><fieldset aria-labelledby="q-3">
 <div class="pc-head"><h2 class="pcard-name" tabindex="-1">La vostra idea</h2><span class="pc-cost" aria-hidden="true"></span></div>
 <div class="pc-art" aria-hidden="true"><svg class="arte" viewBox="0 0 300 100" preserveAspectRatio="xMidYMid meet"></svg></div>
 <p class="pc-type"><span>Obiettivo</span><svg class="pc-set" aria-hidden="true" viewBox="296 3 30 65"><path d="M300 7 L322 35 V64 L300 36 Z"></path></svg></p>
 <div class="pc-text">
-<label class="pc-rule" for="f-mossa" id="q-4">Cosa vi immaginereste per lavorare meglio?</label>
+<label class="pc-rule" for="f-mossa" id="q-3">Cosa vi immaginereste per lavorare meglio?</label>
 <textarea id="f-mossa" rows="4" maxlength="800"></textarea>
 <p class="pc-flavor">Anche due righe vanno bene.</p>
-</div>
-<p class="pc-foot"><span aria-hidden="true">GGDB</span><span class="pc-n"></span></p>
-</fieldset></div>
-<div class="pcard-back" aria-hidden="true"></div>
-</div></div>
-
-<div class="carta carta-fitta coperta" data-k="call" data-gemma="ambra" data-campo="Quando ci sentiamo" data-vuota="Salta"><div class="carta-in">
-<div class="pcard-front"><fieldset aria-labelledby="q-5">
-<div class="pc-head"><h2 class="pcard-name" tabindex="-1">La call</h2><span class="pc-cost" aria-hidden="true"></span></div>
-<div class="pc-art" aria-hidden="true"><svg class="arte" viewBox="0 0 300 100" preserveAspectRatio="xMidYMid meet"></svg></div>
-<p class="pc-type"><span>Prossimo passo</span><svg class="pc-set" aria-hidden="true" viewBox="296 3 30 65"><path d="M300 7 L322 35 V64 L300 36 Z"></path></svg></p>
-<div class="pc-text">
-<p class="pc-desc">Venti minuti, voi due e io, anche al telefono.</p>
-<p class="opt-label" id="q-5">Quando vi torna comodo?</p>
-<div class="opt-row" data-label="Quando">
-<label class="opt-btn"><input type="radio" name="quando" value="Questa settimana"><span>Questa settimana</span></label>
-<label class="opt-btn"><input type="radio" name="quando" value="La prossima"><span>La prossima</span></label>
-<label class="opt-btn"><input type="radio" name="quando" value="Dopo le feste"><span>Dopo le feste</span></label>
-</div>
 </div>
 <p class="pc-foot"><span aria-hidden="true">GGDB</span><span class="pc-n"></span></p>
 </fieldset></div>
@@ -176,7 +131,7 @@
 <p class="pc-type"><span>Invio</span><svg class="pc-set" aria-hidden="true" viewBox="296 3 30 65"><path d="M300 7 L322 35 V64 L300 36 Z"></path></svg></p>
 <div class="pc-text" id="invio">
 <p class="pc-desc">Mandateci le risposte: le leggiamo prima di sentirci.</p>
-<div class="field"><label class="pc-rule" for="f-nome">Il tuo nome</label><input id="f-nome" type="text" autocomplete="name" maxlength="60" placeholder="Facoltativo"></div>
+<div class="field"><label class="pc-rule" for="f-nome">Come vuoi essere chiamato?</label><input id="f-nome" type="text" autocomplete="name" maxlength="60" placeholder="Nome o soprannome, facoltativo"></div>
 <p class="err" id="err-nome" hidden>Scrivi il tuo nome per inviare.</p>
 <div class="consent">
 <input id="f-privacy" type="checkbox">
